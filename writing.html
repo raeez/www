@@ -236,6 +236,30 @@
             font-style: italic;
         }
 
+        .monograph .subtitle {
+            font-size: max(14px, var(--text-sm));
+            color: var(--ink-muted);
+            text-wrap: pretty;
+        }
+
+        .monograph .year,
+        .monograph .edition {
+            color: #6f6963;
+            font-family: var(--font-caption);
+            font-size: max(14px, var(--text-sm));
+        }
+
+        .monograph .content > a { text-wrap: balance; }
+        .monograph .term { white-space: nowrap; }
+        @media (max-width: 680px) {
+            .monograph .year { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .monograph { transition: none; }
+            .monograph:hover { transform: none; }
+        }
+
         .subtitle a {
             color: var(--ink-faint);
             text-decoration: underline;
@@ -614,53 +638,84 @@
                 <span class="subtitle">An online book on chiral Koszul duality, chiral quantum groups and holography, published in numbered editions.</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="compact-hall-geometry.pdf">Compact Hall Geometry and Finite-Height Positive Borcherds Recognition</a>
-                <span class="subtitle">From two points meeting on an elliptic curve to reverse maps of bigraded enveloping algebras; the full compact comparison remains open.</span>
+                <a href="papers/compact-hall-geometry.pdf" type="application/pdf">Compact Hall Geometry and <span class="term">Finite-Height</span> Positive Borcherds Recognition</a>
+                <span class="subtitle">For torsion sheaves on an elliptic curve, the first collision determines the symmetry of the Hall product. An inclusion of enveloping algebras can split at every finite height yet admit no global bigraded retraction.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 148 pages · PDF</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="euler-factors-determinant-covers.pdf">Euler Factors, Determinant Covers, and Arithmetic Boundary Classes</a>
-                <span class="subtitle">A prime Euler factor is both an integral and a thermal trace: which observables survive the passage, and how far do their determinants continue?</span>
+                <a href="papers/euler-factors-determinant-covers.pdf" type="application/pdf">Euler Factors, Determinant Covers, and Arithmetic Boundary Classes</a>
+                <span class="subtitle">A prime Euler factor is both an integral and a thermal trace. Which observables survive the passage between them, and how far do their determinants continue?</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 207 pages · PDF</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="arithmetic-configuration-factorisation.pdf">Arithmetic Configuration Factorisation</a>
-                <span class="subtitle">How large can the mean number of prime translates be under a sieve weight? The spectrum of a simplex operator gives the local maximum.</span>
+                <a href="papers/arithmetic-configuration-factorisation.pdf" type="application/pdf">Arithmetic Configuration Factorisation</a>
+                <span class="subtitle">How large can the mean number of prime translates be under a sieve weight? The spectrum of a simplex operator determines the local maximum and isolates the estimates needed for the primes.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 155 pages · PDF</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="integral-monodromy-marked-torus-fillings.pdf">Integral Monodromy and Marked Torus Fillings</a>
-                <span class="subtitle">How the cycles of a torus fibre disappear in a six-sphere, and the pair of elliptic periods that classifies small deformations.</span>
+                <a href="papers/integral-monodromy-marked-torus-fillings.pdf" type="application/pdf">Integral Monodromy and Marked Torus Fillings</a>
+                <span class="subtitle">How do the cycles of a torus fibre disappear in a six-sphere? For Liu–Rollenske threefolds with sufficiently small nonzero multiplier, an unordered pair of elliptic periods classifies small deformations.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 268 pages · PDF</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="maurer-cartan-obstruction-towers.pdf">Maurer–Cartan Obstruction Towers in Completed Totalisations</a>
-                <span class="subtitle">When can a deformation keep its boundary values? Separate tests for strict and homotopy lifts, and what locality forbids.</span>
+                <a href="papers/maurer-cartan-obstruction-towers.pdf" type="application/pdf">Maurer–Cartan Obstruction Towers in Completed Totalisations</a>
+                <span class="subtitle">When can a deformation preserve its boundary values? The obstruction tower gives separate tests for strict and homotopy lifts and shows how locality constrains holomorphic currents.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 169 pages · PDF</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="universal-chiral-bv.pdf">Universal Chiral BV and Einstein Completion</a>
-                <span class="subtitle">Bulk operations from boundary transitions, the obstruction to formal BV quantisation, and where free oscillators stop approximating the Virasoro vacuum.</span>
+                <a href="papers/universal-chiral-bv.pdf" type="application/pdf">Universal Chiral BV and Einstein Completion</a>
+                <span class="subtitle">Which bulk operations do boundary transitions determine? For the Virasoro vacuum, the free oscillator approximation breaks down at levels of order the cube root of the central charge.</span>
+                <span class="edition">Revised edition, <time datetime="2026-12-12">12 December 2026</time> · 476 pages · PDF</span>
             </span>
         </li>
-        <li class="project-item">
+        <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <a href="the-weil-form.pdf">The Weil Form, Common Operator Domains, and Prime Currents</a>
-                <span class="subtitle">How the least eigenvalue of the Weil form on finitely many Legendre modes measures how far zeta zeros lie from the critical line.</span>
+                <a href="papers/the-weil-form.pdf" type="application/pdf">The Weil Form, Common Operator Domains, and Prime Currents</a>
+                <span class="subtitle">On intervals of length 2T, restrict the Weil form to the first <span class="term">⌈T log(2 + T)⌉</span> Legendre modes. The growth of the least eigenvalue’s negative part measures how far nontrivial zeta zeros lie from the critical line.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 191 pages · PDF</span>
+            </span>
+        </li>
+        <li class="project-item monograph">
+            <span class="year">2026</span>
+            <span class="content">
+                <a href="papers/igusa-square-root.pdf" type="application/pdf">The Igusa Square Root</a>
+                <span class="subtitle">In the two-copy Igusa model, 186 even and 186 odd states cancel in the first timelike degree. Which geometric operations recover those states?</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 280 pages · PDF</span>
+            </span>
+        </li>
+        <li class="project-item monograph">
+            <span class="year">2026</span>
+            <span class="content">
+                <a href="papers/igusa-square-root-companion.pdf" type="application/pdf">The Igusa Square Root. The Companion</a>
+                <span class="subtitle">What does a curve count retain when it determines the square of an automorphic form? A reflection reverses the sign of the Igusa square root.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 10 pages · PDF</span>
+            </span>
+        </li>
+        <li class="project-item monograph">
+            <span class="year">2026</span>
+            <span class="content">
+                <a href="papers/locality-and-bar-denominators.pdf" type="application/pdf">Factorisation locality, ordered collisions, and bar denominator products</a>
+                <span class="subtitle">A bar denominator recovers every signed root dimension. At one charge it cannot distinguish 29 even and 93 odd states from 192 even and 256 odd states.</span>
+                <span class="edition"><time datetime="2026-12-12">12 December 2026</time> edition · 202 pages · PDF</span>
             </span>
         </li>
         <li class="project-item">
