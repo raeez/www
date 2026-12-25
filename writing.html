@@ -230,6 +230,11 @@
             transition: color 150ms ease;
         }
 
+        /* The whole tile opens the link of its title; links inside the text stay above it. */
+        .project-item { position: relative; }
+        .content > a:first-child::after { content: ""; position: absolute; inset: 0; }
+        .subtitle a { position: relative; z-index: 1; }
+
         .subtitle {
             font-size: var(--text-sm);
             color: var(--ink-faint);
@@ -635,9 +640,8 @@
         <li class="project-item monograph">
             <span class="year">2026</span>
             <span class="content">
-                <span>Asymptotic Chiral Quantum Groups and Soft Theorems</span>
-                <span class="subtitle">We construct a coassociative coproduct for the defect vertex algebra of SO(8) WZW₄ coupled to the Kähler potential and derive the soft gluon theorems in the presence of separated D1-branes. The quadratic term in the soft gluon OPE forces colour exchange between stacks. In general position, dilating the first stack to infinity after conjugation gives Drinfeld’s Yangian coproduct on lowest weight spaces. Vacuum correlators on one stack give positive-helicity amplitudes on the twistor space of Burns space, as Costello, Paquette and Sharma conjectured. For simple gauge algebras the coproduct gives connected tree form factors of several ½ tr B² insertions by the Cachazo–Svrček–Witten rules. The propagator is obtained as a residue. Without an axion, two defects can exchange each particle with its partner precisely when the twistor anomaly cancels. In massless three-colour QCD it cancels at nine flavours. For n<sub>f</sub> flavours and non-null momentum transfer, the two-loop coefficient of the spin-two gluon transversity operator on two gluons of positive helicity is (99 − 23n<sub>f</sub>)/36 relative to the tree value for two gluons of negative helicity. We omit the helicity phase and the factor (g²/16π²)².</span>
-                <span class="subtitle companion"><a href="papers/asymptotic-chiral-quantum-groups/Volume-1.pdf" type="application/pdf">Volume 1</a></span>
+                <a href="papers/asymptotic-chiral-quantum-groups/Volume-1.pdf" type="application/pdf">Asymptotic Chiral Quantum Groups and Soft Theorems</a>
+                <span class="subtitle"><a href="papers/asymptotic-chiral-quantum-groups/Volume-1.pdf" type="application/pdf">Volume 1</a>: We construct a coassociative coproduct for the defect vertex algebra of SO(8) WZW₄ coupled to the Kähler potential. It determines how every positive-helicity soft gluon current acts on separated D1-branes to all orders in h. The quadratic term in the soft gluon OPE forces colour exchange between stacks. In general position, dilating the first stack to infinity after conjugation gives Drinfeld’s Yangian coproduct on lowest weight spaces. Vacuum correlators on one stack give positive-helicity amplitudes on the twistor space of Burns space, as Costello, Paquette and Sharma conjectured. For simple gauge algebras the coproduct gives connected tree form factors of several ½ tr B² insertions by the Cachazo–Svrček–Witten rules. The propagator is obtained as a residue. Without an axion, two defects can exchange each particle with its partner precisely when the twistor anomaly cancels. In massless three-colour QCD it cancels at nine flavours. For n<sub>f</sub> flavours and non-null momentum transfer, the two-loop coefficient of the spin-two gluon transversity operator on two gluons of positive helicity is (99 − 23n<sub>f</sub>)/36 relative to the tree value for two gluons of negative helicity. We omit the helicity phase and the factor (g²/16π²)².</span>
                 <span class="subtitle companion"><a href="papers/asymptotic-chiral-quantum-groups/Volume-2.pdf" type="application/pdf">Volume 2: Proofs and Further Results</a>: On n D1-branes the algebra consists of the fields of the single branes that extend over all configurations, coincident branes included. For each of the eight gauge algebras one relation generates all relations, and the associated variety of the algebra is Uhlenbeck’s space of instantons of charge n.</span>
             </span>
         </li>
