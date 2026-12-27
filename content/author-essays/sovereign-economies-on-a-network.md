@@ -894,7 +894,7 @@ An obligation can be transferred without being paid. For a separate obligation o
 </figcaption>
 </figure>
 
-When something has to be put right, responsibility follows the act that needs correcting. An incomplete source fact goes back to the issuer with the power to state it. A rule that was encoded wrongly is compared with the governing provision and adopted again by the institution. An unauthorized update is investigated with the operator, and the affected use is suspended. A reserved decision follows its route of challenge and review, and a provider that did not perform still faces the original command and claim. Mass retains its operational compliance decision and bears liability for its own work under the applicable law and service terms. The bank remains responsible for its promised performance.
+When something has to be put right, responsibility follows the act that needs correcting. An incomplete source fact goes back to the issuer with the power to state it. A rule that was encoded wrongly is compared with the governing provision and adopted again by the institution. An unauthorized update is investigated with the operator, and the affected use is suspended. A reserved decision follows its route of challenge and review, and a provider that did not perform still faces the original command and claim. Mass retains its operational compliance decision. The bank remains responsible for its promised performance.
 
 A correction alone creates no entitlement to compensation. A separate example in supplement §P.5 records an evidenced expense of three units, an order for reimbursement made with proper authority under a stipulated rule of liability, and its payment.
 
