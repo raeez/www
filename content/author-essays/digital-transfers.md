@@ -112,7 +112,7 @@ It learns from every economy it serves how to combat fraud and which practices w
 
 Each economy that connects adds a market for every company on the network, and once enough economies run on one network, those that come later build on it. Claims need records across markets.
 
-The United Arab Emirates has agreed to deploy Mass for the entire federal economy, starting with pilot programmes in the emirates of Ras Al Khaimah and Abu Dhabi.
+The United Arab Emirates has agreed to deploy Mass for the entire federal economy, starting with a pilot programme in Abu Dhabi, with Dubai and Ras Al Khaimah to follow.
 
 The Abu Dhabi Global Market deployment is live in production. The UAE pilot is live. Reporting to the National Economic Registry (NER) of the United Arab Emirates is live. Each pilot requires at least 10,000 entities per jurisdiction. Records must link each challenged action to the entity on whose behalf the agent acted.
 
