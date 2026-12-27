@@ -3949,9 +3949,9 @@ F_j&amp;=a_jC_{n_j}-b_jC_{k_j}+(2a_j-b_j)G.
 
 <h2>MoxieBFT Consensus</h2>
 
-<p>MoxieBFT extends HotStuff by prepending an event-collect phase to its standard pipeline. The pipeline runs through idle, proposing, event-collecting, voting, and committing. Event collection gathers oracle attestations before block finalization, so resolution evidence arrives before any trade executes against it. Message complexity stays linear in the size of the validator set.</p>
+<p>MoxieBFT extends HotStuff by prepending an event-collect phase to its standard pipeline. The pipeline runs through idle, proposing, event-collecting, voting, and committing. Event collection gathers oracle attestations before block finalization, so resolution evidence arrives before any trade executes against it.</p>
 
-<p>An encrypted mempool removes front-running and sandwich attacks. Transactions use the validator set&rsquo;s threshold public key for encryption. The validators decrypt them collectively only at execution time, so the proposer never sees plaintext before commitment.</p>
+<p>An encrypted mempool removes front-running and sandwich attacks that depend on reading a trade before its place in the order is fixed. Transactions use the validator set&rsquo;s threshold public key for encryption. The validators decrypt them collectively only at execution time, so the proposer never sees plaintext before commitment.</p>
 
 <hr>
 
@@ -3971,7 +3971,7 @@ F_j&amp;=a_jC_{n_j}-b_jC_{k_j}+(2a_j-b_j)G.
 
 <p>One clearinghouse nets every position a holder carries across claim families. It computes portfolio margin over the whole book at once, so correlated positions offset. The collateral a holder must post therefore falls below the sum of isolated margins.</p>
 
-<p>The clearinghouse runs <em>inside</em> consensus. Mark-to-market happens at the phase boundary of every block. Liquidation cascades are deterministic and execute in the same block as the price movement that triggers them. There is no settlement delay, and no counterparty risk is carried past the block boundary.</p>
+<p>The clearinghouse runs <em>inside</em> consensus. Mark-to-market happens at the phase boundary of every block. Liquidation cascades are deterministic and execute in the same block as the price movement that triggers them. Margin and the ledger update with them, while an outside payment and any shortfall after a default stay on the record until they are met.</p>
 
 <p>Collateral is also scheduled in time. A contingent event resolves in hours, but isolated systems lock capital around it for weeks. Moxie tracks which capital backs each obligation and when. It frees that capital as soon as the obligation settles, allowing one pool to back a sequence of events. Conservation is enforced at every state transition.</p>
 
