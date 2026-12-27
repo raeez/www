@@ -56,7 +56,7 @@ Mass lets AI agents automate companies, trade, commerce and markets, and the ori
 
 Mass runs companies, institutions, and deployments. Each company's own AI agent, on any AI model it chooses, drives the company's operations from formation to closure.
 
-The United Arab Emirates has agreed to deploy Mass for the entire federal economy, starting with pilot programmes in the emirates of Ras Al Khaimah and Abu Dhabi. The Abu Dhabi Global Market deployment is live in production.
+The United Arab Emirates has agreed to deploy Mass for the entire federal economy, starting with a pilot programme in Abu Dhabi, with Dubai and Ras Al Khaimah to follow. The Abu Dhabi Global Market deployment is live in production.
 
 The UAE pilot is live, and reporting for the National Economic Registry (NER) of the United Arab Emirates is live; people need records to challenge automated conduct.
 
