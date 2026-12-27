@@ -94,7 +94,7 @@ A transition can close the old procedure to new applications while earlier ones 
 
 ## Prepare for a possible successor
 
-A regulator can test a plausible next framework before deciding to adopt it. If a shift toward prescriptive securities rules is under consideration, preparation can identify candidate mappings and run comparative evaluations.
+A regulator can test a plausible next framework before deciding to adopt it. If a shift towards prescriptive securities rules is under consideration, preparation can identify candidate mappings and run comparative evaluations.
 
 The useful output includes the proposed translation, declared losses, examples that resist translation, and the consequences for unfinished work. The test for loss in a finite table has no general counterpart for arbitrary programs. Suppose the old rule asks whether a given program prints a zero within a specified number of steps. At zero steps the answer is no, so assigning every step limit the same new status loses information precisely when the program eventually prints a zero. Turing proved that no algorithm decides this question for every program (§8 of his paper on computable numbers, p. 248). Detecting every incomparable proposition also requires a judgement about when the two frameworks ask the same question. The preparation strategy depends on doing those checks for a defined scope.
 
