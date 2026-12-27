@@ -10,7 +10,7 @@ Call an actor’s safeguards a permission harness, and these constraints on its 
 
 Security researchers made this argument decades ago, including in debates over capability systems and access-control lists. Lessig’s "code is law" made the broader point that software architecture can constrain behaviour more reliably than rules. AI gives the argument urgency wherever an actor’s capability grows faster than we can revise the predictions on which its permission checks depend.
 
-For AI, a world harness can operate through institutions: accounts, contracts, companies, licences, and payments. These are where an agent’s actions become binding. Institutional safeguards have mostly worked after the fact. Double-entry bookkeeping does not prevent a fraudulent entry. It makes certain inconsistencies detectable afterward. Audits search for damage that has already happened.
+For AI, a world harness can operate through institutions: accounts, contracts, companies, licences, and payments. These are where an agent’s actions become binding. Institutional safeguards have mostly worked after the fact. Double-entry bookkeeping does not prevent a fraudulent entry. It makes certain inconsistencies detectable afterwards. Audits search for damage that has already happened.
 
 A software ledger, however, can refuse an unbalanced entry before it posts. That shifts the check to the moment of action. Carry the shift through the institution, and its encoded rules execute as software that checks each change as it happens. [A programmable institution](https://research.momentum.inc/papers/programmable-institutions.html) applies these constraints where agent actions become binding.
 
