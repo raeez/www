@@ -44,7 +44,7 @@ A small contested payment can require the same initial work of identifying parti
 
 Reusing reliable records could reduce that fixed cost. Evidence can be preserved immediately under the applicable authority.
 
-An authorized restriction can stop a specified action while the case proceeds, with a defined scope, duration and route to review. A filing alone should trigger a payment hold only where law or an effective agreement provides for it.
+An authorised restriction can stop a specified action while the case proceeds, with a defined scope, duration and route to review. A filing alone should trigger a payment hold only where law or an effective agreement provides for it.
 
 People need effective notice, access to the material used against them, and an opportunity to challenge it. A machine's ability to produce submissions quickly supplies no reason to curtail those rights.
 
@@ -70,7 +70,7 @@ In the repair dispute, the case service would need evidence of the agent's autho
 
 ## AI should prepare a case that a practitioner can examine
 
-The first useful AI contribution is a prepared case package. It should connect each allegation to the events, the original evidence and any relevant agreement. It can organize a chronology, identify missing records, find relevant authorities and explain where apparently similar cases differ.
+The first useful AI contribution is a prepared case package. It should connect each allegation to the events, the original evidence and any relevant agreement. It can organise a chronology, identify missing records, find relevant authorities and explain where apparently similar cases differ.
 
 In the repair dispute, the practitioner should see the promised standard of performance beside the completion report and the company's contrary evidence. Agreed facts and contested assertions need to remain distinguishable throughout the package.
 
@@ -114,13 +114,13 @@ If the company does not pay voluntarily, the contractor may need a court's permi
 
 The case service should track those acts separately. Issuing an award, permitting execution, sending an instruction and receiving money are different events. Each has its own responsible actor and evidence.
 
-A delayed acknowledgment should prompt a status check before the system attempts another payment.
+A delayed acknowledgement should prompt a status check before the system attempts another payment.
 
 A stay, which suspends specified proceedings or actions, can change what happens next. The system needs to check current authority before a further action and preserve evidence of any action already completed.
 
 A later correction should enter as a new record so the original decision remains available for examination.
 
-A common record can help courts, tribunals and providers coordinate their work. Each still acts within its own authority, including the local conditions for recognizing an outcome and reaching assets.
+A common record can help courts, tribunals and providers coordinate their work. Each still acts within its own authority, including the local conditions for recognising an outcome and reaching assets.
 
 For Recourse, recovery is complete only when the recipient can spend or withdraw the money and the credit to the account is final under the applicable law. Any period during which the bank or payment provider can recall or reverse the payment must also have ended.
 
@@ -160,7 +160,7 @@ A new service also needs funding for the period before case fees cover its costs
 
 Users should be able to see what they pay for, who receives it and which continuing obligations that payment funds.
 
-The first convincing demonstration would follow a contested case from effective notice through independent judgment and the authorized acts that follow.
+The first convincing demonstration would follow a contested case from effective notice through independent judgment and the authorised acts that follow.
 
 It would show how the institution handles a mistake in its own software and how the affected person obtains a correction.
 
