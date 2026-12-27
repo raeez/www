@@ -38,9 +38,9 @@ Lifetime records improve data for better, faster, cheaper compliance. Companies 
 
 Mass runs companies today in Delaware, Montana, New York, California, Nevada and Wyoming in the United States, Hong Kong, Singapore, the Abu Dhabi Global Market, the Cayman Islands, the British Virgin Islands and the Seychelles.
 
-The United Arab Emirates has agreed to deploy Mass for the entire federal economy, starting with pilot programmes in the emirates of Ras Al Khaimah and Abu Dhabi. The Abu Dhabi Global Market deployment is live in production.
+The United Arab Emirates has agreed to deploy Mass for the entire federal economy, starting with a pilot programme in Abu Dhabi, with Dubai and Ras Al Khaimah to follow. The Abu Dhabi Global Market deployment is live in production.
 
-The first pilot is in Abu Dhabi. The pilot and National Economic Registry (NER) of the United Arab Emirates reporting are live. Momentum builds the network. Each economy that connects adds a market for every company on the network permitted to trade there, and once enough economies run on one network, those that come later build on it.
+The pilot and National Economic Registry (NER) of the United Arab Emirates reporting are live. Momentum builds the network. Each economy that connects adds a market for every company on the network permitted to trade there, and once enough economies run on one network, those that come later build on it.
 
 An exchange brings buyers and sellers together, supports pricing and may also calculate the obligations created by their trades. Those obligations need a route to performance through the institutions responsible for the assets and payments.
 
