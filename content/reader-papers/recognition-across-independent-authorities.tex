@@ -11,13 +11,13 @@
 \begin{abstract}
 A registry can reuse a foreign identity record while retaining its own licensing decision.
 Reliable reuse requires the source assertion, receiving rule, and current authority to remain separately identifiable.
-A duplicate receipt cannot renew a statement or create a second inspection slot.
-Two disclosures together can reveal what neither reveals alone.
+This article explains how recognition preserves those records through intermediaries, policy changes, and unfinished work.
+It also examines reservations of shared resources and shows how disclosures can reveal more together than they do separately.
+A finite policy criterion identifies when knowledge, privacy, permission, and success can hold together.
 Accession can reproduce bilateral relations under explicit assumptions about common terms, notice, refusals, and willingness.
 
-Link cases the authority cannot distinguish and cases where privacy requires identical actions.
-In the finite model, a deterministic policy can choose a permitted, successful action in every case exactly when each connected group has one in common.
-Applications require authentic instruments, faithful interpretation, complete observations and evidence of the services promised.
+The underlying results concern stated mathematical models.
+Their use requires authentic instruments, faithful interpretation, complete observations, and the relevant service and provider evidence.
 \end{abstract}
 
 \section{A foreign statement and a local licence}
@@ -27,11 +27,11 @@ North has checked a company's identity and standing.
 The company applies for a licence in South, which permits use of North's identity evidence.
 South also requires a current licensing decision under its own rules.
 Importing the file answers the identity question while the licensing question remains pending.
-South applies its rule and approves the application.
-Issuing the licence triggers one report, due by the deadline South sets.
+Using the imported evidence, South can then approve the application.
+Issuing the licence creates the reporting duty specified by South's rule.
 
 This is a constructed case from \emph{The Sovereign Jurisdiction Network}, Example~4.5~\cite{sjn}.
-Importing evidence, deciding the application and issuing the licence are three distinct events.
+It contains three distinct events: importing evidence, deciding the application, and issuing the licence.
 Repeating the import creates neither a second source assertion nor another reporting duty for the same trigger.
 If South's current licensing decision refuses the application, the imported identity record leaves that refusal effective.
 Proposition~4.2 proves this separation for the paper's recognition construction.
@@ -39,9 +39,9 @@ Proposition~4.2 proves this separation for the paper's recognition construction.
 \emph{Recognition} means a receiving authority gives specified treatment or effect to another authority's determination under its own governing rule.
 \emph{Admission} is the check that permits a proposed use or change under that rule.
 \emph{Authority} is permission to perform the particular institutional act within its stated scope and time.
-South checks the signed statement with a public key.
-Attribution requires evidence of who held the corresponding signing key at the time.
-The governing instrument defines the signer's authority and the statement's effect.
+A verified signature links an assertion to a key.
+Attribution requires evidence of whose key it was when the statement was signed.
+Its institutional effect also depends on the signer's authority and the instrument governing the requested use.
 
 A \emph{corridor} records a directed recognition rule.
 It names the source, destination, permitted evidence, treatment, and questions that require a receiving authority's current answer.
@@ -52,11 +52,11 @@ A standing delegation can authorise its computation from reusable evidence.
 Domains covered by recognition can also contain fresh questions.
 In the example, identity evidence and the local licensing question concern one domain.
 Classifying that domain as recognised cannot remove the local question.
-South records what it accepts and what it must still decide.
+The complete record must retain both fields, together with the authority responsible for the answer.
 \emph{How Compliance Composes}, Section~5.6, establishes this preservation through complete corridor contracts~\cite{compliance}.
 
-South can reuse North's examination while retaining responsibility for its own rule and decision.
-Once South issues the licence, the company must file the report.
+South can therefore reuse North's examination while retaining responsibility for its own rule and decision.
+Once South issues the licence, the company must file one report by the deadline South sets.
 The recognition record preserves evidence of this division of work throughout later use.
 
 \section{Keeping a decision reproducible}
@@ -68,46 +68,43 @@ The expired interval prevents a use that requires current validity.
 A new receipt preserves the original interval.
 It cannot renew the source assertion merely by recording another delivery~\cite[Section~2.2, Proposition~2.5]{sjn}.
 
-The verifier gives four separate answers.
+The verifier therefore returns separate answers about retained bytes, historical verification, current reliance, and operational authorisation.
 Retained bytes are the actual documents and signed records needed for verification.
 A digest lets the verifier check retrieved bytes but cannot supply missing ones.
-Historical verification checks the original signature and authority against the recorded evidence.
-Current reliance tests the destination, purpose, policy, source interval and authority at the time of use.
+Historical verification evaluates the original act against the evidence on record at the chosen cut-off.
+Current reliance tests the proposed use against the statement's period of validity and the policy and authority in force for that destination and purpose.
 Operational authorisation checks the further local act and the stage at which authority must hold.
 
-The verifier names missing evidence.
-South refuses a use if any prerequisite is refuted and allows it if all are established.
-Otherwise the use stays pending.
-Suppose the verifier marks the delegation document as missing.
-The historical check remains unresolved.
-At time~5 no prerequisite is refuted, so the use stays pending.
-At time~7 the interval has expired, so South refuses the use.
+South allows a use if all its prerequisites are established, refuses it if any is refuted, and otherwise leaves it pending.
+The verifier names every refuted or unresolved premise.
+Suppose the verifier reports a missing delegation document, leaving the historical check on the signer's authority unresolved.
+At time~5, with no prerequisite refuted, the use remains pending.
+At time~7, expiry requires refusal even though the document is still missing.
 Both outcomes preserve the earlier assertion.
-The \emph{evidence cut-off} excludes facts recorded later.
+Only facts recorded by the \emph{evidence cut-off} enter the historical assessment.
 Effective time records when a fact governs an act.
 Keeping these times separate permits a later correction without silently changing the earlier evidence view.
 
 The source paper separates issuance, acceptance, local decisions, rights, and cash records.
-Each admitted event adds one entry to its target alone.
+Each admitted event appends one entry to its specified target alone.
 Earlier entries remain available when a correction, withdrawal, or reversal occurs.
 The preservation theorem proves attribution and reproducible history for every finite sequence admitted under its six conditions~\cite[Section~3, Theorem~3.1]{sjn}.
-Ordered replay from the initial state recovers each record.
-Each entry retains evidence of authority.
-The signature covers every event field.
+Those conditions include valid authority, a signature covering every field of the recorded event, current guards, protected dependencies, and immutable ordered history.
+Each entry retains evidence of authority, and replaying the entries in order from the initial state recovers each record.
 
-A \emph{guard} sets the conditions for admission.
-Another authority's policy can change without altering South's record.
-One strictly serialisable transaction checks that the guard holds.
-The proposed predecessor must still be the head, or latest entry.
-Each mutable input must still have the version used to evaluate the guard.
+A \emph{guard} contains the conditions a proposed event must satisfy.
+Checking the destination record alone is insufficient when its decision also depends on another authority's policy.
+That policy might change after evaluation and before commitment.
+The protected operation must include every changing dependency and check authority at the required stage.
+The predecessor named in the proposal must still be the latest entry, and each input must still have the version used to evaluate the guard.
 A mismatch requires fresh evaluation or rejection.
-The transaction checks authority at the required stage and protects the head and input versions until the new entry and updated head are durable together.
+One strictly serialisable transaction protects the predecessor and inputs from the guard check until the new entry is durably recorded as the head.
 A permission consumed at one stage retains only the effect its governing instrument assigns to that consumption.
 Later dispatch or provider acceptance can require another current-authority check.
 
-Authority can lapse while the record stays fixed.
+These are conditional guarantees about admitted records.
 An unreported legal change cannot become known through an unchanged local record.
-South needs current evidence from the competent authority.
+The authority source must supply the evidence of current authority required by the governing use contract.
 
 \section{What survives an intermediary}
 \label{sec:routes}
@@ -124,93 +121,91 @@ A missing correspondence between local meanings leaves transport unresolved.
 Labels such as Full, Partial, and Conditional describe specified maps and conditions.
 Their names alone establish no universal order between executable policies.
 
-Take the filing in \emph{Accession Networks}, Section~6.3~\cite{accession}.
-The intermediary's condition holds, so it passes on the source's full support.
-The destination's partial cap gives the required grade.
-The assertion, both policies, the admitted answer and their current-use certificates form a jointly admissible witness.
-Each receiver answers its fresh questions as required.
-The destination records Allow, so the filing completes automatically.
+Consider the successful filing in \emph{Accession Networks}, Section~6.3~\cite{accession}.
+The original source supplies full support.
+An intermediary carries it under a condition whose admitted answer is true.
+The destination applies a partial cap, and the filing requires that capped support.
+The retained assertion, both policies, the answer to the condition, and their current-use certificates form a jointly admissible witness for the filing.
+Each receiving authority supplies its required answers, and the destination records Allow.
+The filing then completes automatically.
 
-A false condition supplies no carried support.
-An unanswered condition remains pending.
+A false condition supplies no carried support, while an unanswered condition remains pending.
 A destination refusal prevents execution despite the same original source history.
 
 The restriction calculation and the evidence calculation remain distinct.
-In the grade lattice of \emph{How Compliance Composes}, the combined grade cannot exceed either input.
-Two copies of any common lower bound combine to that bound.
-Raising the inputs cannot lower the result.
-Hence the result is the greatest lower bound, the \emph{meet}~\cite[Section~2.1, Proposition~2.2]{compliance}.
+In the grade model of \emph{How Compliance Composes}, combining a grade with itself leaves it unchanged, improving the inputs cannot worsen the result, and every participating restriction remains binding.
+The result is a lower bound on the inputs, and replacing both inputs by any common lower bound gives that bound without raising the result.
+These conditions force combination by the greatest common lower bound, called the \emph{meet}~\cite[Section~2.1, Proposition~2.2]{compliance}.
 On one ordered chain, this is the minimum.
 
-The least upper bound, or \emph{join}, combines evidence grades.
-Even the grades of incompatible alternatives have a join.
-Reliance requires jointly admissible witnesses for this request~\cite[Sections~3.3 and~5.5]{compliance}.
+Complementary admissible evidence can instead contribute to a supported summary through its least common upper bound, called the \emph{join}.
+Reliance on that summary requires a compatible witness family for the exact request.
+Selecting favourable coordinates from incompatible alternatives does not provide such a family~\cite[Sections~3.3 and~5.5]{compliance}.
 
-Each authority decides whether its rule applies.
+The record also identifies the authority that decided whether each rule applied.
 If one authority finds a violation and another finds its rule outside scope, the combined record retains both determinations.
 The second finding does not remove the first authority's restriction.
-The summary omits attribution, so \emph{How Compliance Composes}, Section~2.3, retains each record.
+\emph{How Compliance Composes}, Section~2.3, retains each individual source record before calculating its summary.
 Repeating an identical source record changes neither its identity nor that summary.
 
 A complete route also retains reports, deadlines, disclosure requirements, and continuing duties.
-Permission says which acts may follow.
-A continuing duty arises when an admitted event establishes its trigger.
-The governing rule specifies the evidence of completion.
-Issuing the licence triggers the reporting duty.
-South's rule sets the deadline and says what counts as filing the report.
+A continuing duty arises when its specified trigger occurs and remains outstanding until its own completion rule is satisfied.
+A permission result describes permitted effects.
+The corresponding admitted event establishes whether an effect occurred and which duties arose.
 
 Replacing a route therefore requires more than equal final grades.
 Two routes that both return Allow can differ because one requires another report or an earlier deadline.
-Compare observations on each input at every state pair reached by a common input sequence~\cite[Section~5.7, Theorem~5.25]{compliance}.
-Breadth-first search finds a shortest distinguishing sequence or proves agreement on every finite sequence.
-Both machines must be finite, deterministic and total, with the same finite input alphabet and observation rules.
+The finite route comparison tests declared inputs at pairs of states reached by a common input sequence~\cite[Section~5.7, Theorem~5.25]{compliance}.
+A breadth-first search either proves agreement on every finite input sequence or returns a shortest distinguishing sequence.
+Its conclusion assumes finite, deterministic, total machines with the same finite input alphabet and observation rules.
 An actual evaluator needs a separate argument connecting its behaviour to that model.
 
 \section{Resources already promised elsewhere}
 \label{sec:resources}
 
 An admitted act may depend on resources that another request also needs.
-A \emph{reservation} bars conflicting use pending a decision.
+A \emph{reservation} identifies capacity already committed and bars conflicting use while an operation remains unresolved.
 The same physical resource needs one canonical identity across its representations.
 Another receipt for that resource creates no additional capacity.
 
 The guard construction includes every resource owner whose record can affect admission~\cite[Section~6.1]{sjn}.
 It also includes the records that determine ownership and the required participants.
-If the ownership rule changes during preparation, the participants must confirm an abort before trying again with a fresh list.
-They keep their reservations until they know the outcome.
+A change of ownership rules during preparation invalidates the earlier list of participants.
+The attempt must resolve with a terminal abort before the program recalculates dependencies and prepares again.
+While the outcome remains unknown, the participants keep their reservations.
 A local timeout alone cannot establish that a prepared operation will never complete elsewhere.
 
 The capacity limit can depend on when qualified workers are available.
 \emph{Accession Networks}, Example~7.15, has four inspections and one filing, with five available worker-slots~\cite{accession}.
 A worker-slot is one qualified worker's reserved service during one specified interval.
 
-Each inspection can use any of the same three slots before the deadline and no others.
+Each inspection is eligible for exactly the same three slots before the deadline.
 The filing can use either of two later slots.
 Although total demand equals total capacity, the four inspections lack one eligible slot.
 Purchasing another late filing slot leaves that deficit unchanged.
 One additional qualified inspection slot before the deadline completes the assignment under the example's service assumptions.
 
-By Proposition~7.12, an assignment exists exactly when no group of tasks outnumbers the slots available to at least one of them.
+Proposition~7.12 tests every subset of tasks against its eligible slots.
+An assignment exists exactly when no subset outnumbers the slots open to at least one of its members.
 Total staffing alone cannot establish that all tasks can be assigned distinct eligible slots before their deadlines.
 Existing commitments must enter the assignment before proposed additional work.
 Input delivery, current authority, qualifications, and task duration remain premises of the schedule.
 Each modelled task occupies one whole slot.
-The work, including recording and handover, must fit it.
+Its duration, including recording and handover, must fit that slot.
 
-Count each underlying balance once.
-No unit of collateral can back two outstanding pledges.
-Inspection fees must leave the collateral intact.
+Money has the same identification requirement and a separate spending restriction.
 The four-inspection plan in Example~7.14 reserves twelve units of collectible collateral and separately funds four units of inspection work.
-Inspectors draw two records uniformly from each of two closed groups of four.
-A given false record has an even chance of selection.
-With certain detection and full collection on selection, six pledged units give an expected forfeiture of at least three, the gain bound.
-Paying fees from collateral would leave eight units for two pledges of six.
+Each of two closed groups of four records has six units pledged to it alone.
+Inspectors draw two records uniformly from each group, so a given false record has an even chance of selection.
+If selection guarantees detection and full collection, the expected forfeiture for a group with a false record is at least three units, the stated gain bound.
+Each group needs all six units to meet the bound for a single false record detectable only by sampling.
+Spending the inspection fees from that collateral leaves eight pledged units and fails the stated gain bounds.
 These are stipulated quantities in a finite example.
 Proposition~7.13 combines collateral, service funding, and qualified time while keeping all three constraints explicit.
 Its inspection and collection assumptions require their own evidence.
 
 Recognition can make a required certificate available.
-The inspection still needs a qualified worker and an authorised payer.
+The outstanding task, reserved resource, and permitted payer still determine whether the next act can complete.
 
 \section{What the recipient can infer}
 \label{sec:privacy}
@@ -231,12 +226,12 @@ A further answer $A+C$ determines $A$ through
 The other coordinates then follow from the earlier sums.
 \emph{The Sovereign Jurisdiction Network}, Section~5, gives this example and its exact linear disclosure criterion~\cite{sjn}.
 
-With unrestricted rational data, the linear quantities determined are precisely the linear combinations of exact public linear observations and prior linear knowledge.
-For any other linear quantity, elimination gives a change preserving every observation but altering that quantity.
+On unrestricted rational data, exact linear observations determine a protected linear form precisely when it is a linear combination of the forms observed or already known.
+Otherwise, elimination gives a change like the one above that preserves every observation but alters the protected quantity.
 If $A$ and $B$ are nonnegative, learning $A+B=0$ already determines both.
 That inference uses a domain constraint absent from the unrestricted rational test.
-After the first sum in the unrestricted example, either remaining sum passes alone, but together they fail.
-Section~5.1 therefore checks releases in sequence against one history for recipients who can pool answers.
+Where recipients can combine their answers, the stores in Section~5.1 share an admission authority and a single history.
+Two requests can each pass against one old history and fail together.
 The admitting store records each release durably before returning its answer.
 
 The disclosure history must also account for changes to the source values.
@@ -249,39 +244,37 @@ A new snapshot name cannot erase the recipient's earlier observation.
 Answers are only part of what a recipient can observe.
 Suppose possible protected values are $0,1,2$.
 A query returns $0$ for value~0 and $1$ for values~1 or~2.
-A gate answers exactly when two possible values give that answer.
+A gate answers exactly when the actual answer leaves two possibilities.
 It then refuses exactly at value~0, so refusal identifies that value~\cite[Section~5.3]{sjn}.
 
+At each step, the finite test for a deterministic mechanism groups the worlds still possible for the observer by their entire visible output.
 A \emph{world} specifies one possible source and environment history within the model.
-Group the finitely many worlds still possible for the observer by the deterministic rule's complete next output.
-Each group, or \emph{output fibre}, must retain the required number of distinct values for each protected quantity.
+An \emph{output fibre} contains the worlds that produce the same observation.
+Each fibre must retain the required number of distinct values for each protected quantity.
 Reasons, pending states, timing, query choices, and visible effects all count when the observer can distinguish them.
-The observed fibre becomes the new set of possibilities, so the test preserves the initial requirement by induction (Proposition~5.6).
+The observed fibre becomes the set of possibilities for the next step.
+Proposition~5.6 proves the criterion for the declared finite model and its complete observation history.
 
 Permission to compute and permission to disclose remain separate.
-A derived result retains every source obligation even when a coefficient cancels.
-A grant from each source must cover the act, purpose, audience, time and common retention deadline~\cite[Section~5.4]{sjn}.
+A derived artefact retains its source obligations even when an algebraic simplification removes a coefficient.
+Each use needs a current grant from every source for the act, purpose, audience, and time, with a retention deadline that satisfies all those grants~\cite[Section~5.4]{sjn}.
 The inference test cannot supply those grants.
 
 \newpage
 \section{When permission and privacy must hold together}
 \label{sec:joined}
 
-For one decision, suppose there are finitely many worlds and actions.
-Each action specifies the complete output visible to the observer.
-A different visible reason, time or effect makes a different action.
-The observer can distinguish every action.
-The actor may use only its permitted observations.
+To satisfy privacy and permission together, an actor must choose using information it can actually observe and is entitled to use.
+For a single decision in the finite model, an action is the entire visible output, including any observable reason, time, or effect.
 If two possible worlds look identical to that actor, its deterministic policy must choose the same action in both.
-Exact privacy can require equal actions for other pairs of worlds.
-Equality propagates along both kinds of link.
+An exact privacy requirement may demand equal visible actions in another set of world pairs.
+Equality propagates along both kinds of connection.
 
-The worlds reachable from one world by any chain of these links form a \emph{joined component}.
+A \emph{joined component} consists of all the worlds reachable from a given world by any chain of these connections.
 Every component needs one action that is permitted and successful in every world it contains.
 Proposition~5.10, the ``Joined permitted-success selector,'' proves this condition necessary and sufficient~\cite[Section~5.5]{sjn}.
 If that common action set is empty, no such policy exists.
-Conversely, choose one common action per component.
-Each observation identifies one component, and every pair linked by privacy lies within one.
+Conversely, the actor's observation identifies a component, so choosing one common action per component respects both kinds of equality.
 
 The paper gives four worlds, labelled $00,01,10,11$.
 The actor observes the first bit.
@@ -297,13 +290,15 @@ The joined connections link all four worlds, but no action belongs to all four s
 The two separate checks therefore do not provide a joint policy.
 
 An additional action $e$ admitted in every set would satisfy the combined requirement.
-It must be permitted and feasible, with any necessary funding, in all four worlds.
-Hidden choices, distributed participants and randomised policies need separate models.
+Its permission, any necessary funding, and successful completion must come from actual contracts in the model.
+A name alone supplies none of these conditions.
+The theorem fixes a finite world set and a complete visible action vocabulary.
+Hidden choices, distributed participants, and randomised policies need their specified observation and execution models.
 
 \section{Joining common terms}
 \label{sec:accession}
 
-Accession avoids negotiating each relation separately.
+Accession addresses how authorities establish recurring recognition relations.
 Each authority joins a common instrument through a signed filing, called a \emph{deposit}.
 It records permitted limits on the common terms and names counterparties it refuses.
 A counterparty refusal is a \emph{declination}.
@@ -312,40 +307,40 @@ An accession reservation limits consent and differs from a reservation of operat
 Take three authorities $a,b,c$ and one domain.
 Authorities $a$ and $c$ accept full terms, while $b$ accepts partial terms.
 Authorities $b$ and $c$ decline each other.
-Suppose the other two pairs meet all remaining requirements.
-Once the refusal periods end, the deposits establish reciprocal relations between $a$ and $b$ on partial terms and between $a$ and $c$ on full terms.
+Suppose the other two pairs meet the instrument's remaining requirements.
+Once the refusal periods end, the three deposits establish reciprocal relations between $a$ and $b$ on partial terms and between $a$ and $c$ on full terms.
 They establish no relation between $b$ and $c$~\cite[Section~2.2]{accession}.
 
 Under five hypotheses, Theorem~4.5, ``Accession equivalence,'' gives the same pairwise relations and negotiated grades as unconstrained bilateral formation. In that comparison, every compatible pair can negotiate at zero cost~\cite[Section~4]{accession}.
 
-The menu of reservations is finite and includes full acceptance.
-The lower offer in each domain governs both parties' entitlements and obligations.
-Independently verifiable actual receipt of authenticated notice opens each party's refusal period.
-Either may decline within its own period, excluding that pair alone.
-If neither declines, the meet must still be positive in at least one domain.
+The permitted reservation menu is finite, includes full acceptance, and combines limits by meet.
+Each reservation limits entitlements and obligations reciprocally.
+Independently verifiable actual receipt of authenticated notice opens each participant's refusal window.
+Either participant may exclude that pair alone by declining within its own window.
+Otherwise the relation takes effect after both windows close, subject to a positive meet in at least one domain and the instrument's eligibility and effective-date requirements.
 A fixed rule resolves conflicting declarations.
-Each authority accurately records its refusals and its uniform offer to acceptable partners.
-Both methods exclude the same pairs and take the same meet on the rest.
-The relation takes effect once both periods expire and the pair meets the instrument's eligibility and effective-date requirements.
+Finally, each authority offers one common set of terms to acceptable counterparties, and its deposit accurately records those terms and refusals.
+Both methods therefore exclude the same pairs and take the same meet on the rest.
 
 The willingness hypothesis needs evidence beyond the public rules.
 If an authority offers different terms to different counterparties, a common reservation can weaken a relation or remove it.
-With refusals fixed, take each authority's meet over offers to acceptable partners.
-If the menu allows these limits, they preserve bilateral grades exactly when each covers every grade its authority would negotiate (Proposition~4.7).
-Fix the request, route, stage, time of use, current answers and their supporting evidence.
-If both methods select the same versioned clauses, the treatment maps and each authority's questions and duties agree at every step.
+With refusals fixed, take the meet of each authority's offers to acceptable counterparties.
+If the menu admits these common offers, they preserve the bilateral grades exactly when each is at least as high as every grade its authority would negotiate (Proposition~4.7).
+To compare execution, fix the request, route, stage, time of use, current answers, and supporting evidence.
+Matching versioned clauses then give each authority the same treatment maps, questions, and duties at each step.
 With the same admitted witnesses and local decisions, the outcomes agree~\cite[Section~6.3, Proposition~6.1]{accession}.
 
-Suppose the network starts empty.
-Twenty sequential accessions require twenty deposits and 190 notices to incumbents.
-Entrants also receive incumbents' terms, giving 190 receipts each way, or 380 in all.
-Two updates per member give forty updates with nineteen recipients each, or 760 further receipts.
+Notice and later updates still require work after the deposits.
+In an initially empty network, twenty sequential accessions require twenty deposits and 190 notices to incumbents.
+The entrants also receive 190 copies of the incumbents' terms, so the two directions create 380 initial receipt tasks.
+Two later updates per participant give forty updates with nineteen recipients each, or 760 further receipt tasks.
 These counts come from the lifecycle model in Section~4.5.
+Deposits grow linearly with membership, but initial receipt tasks grow quadratically.
 
 The construction removes repeated negotiation while notice, exceptions, assurance, and exit retain their own costs and deadlines.
-The initial receipt count is quadratic.
-Willingness to join is a separate question.
+It gives no general conclusion that all institutional work becomes linear or that every authority will participate.
 
+\newpage
 \section{Technical reading map}
 \label{sec:reading}
 
@@ -355,20 +350,19 @@ The following references identify the complete constructions behind this account
 \item[Evidence and present use.]
 \emph{The Sovereign Jurisdiction Network}, Section~2.2, Proposition~2.5, separates historical verification from current reliance.
 Section~3, Theorem~3.1, proves preservation under conditions N1--N6.
-Section~6.1 covers dependencies, reservations, recovery, clocks and current authority.
+Section~6.1 states the assumptions about the completeness of the dependency list, reservations, recovery, clocks, and sources of authority.
 
 \item[Local questions and route histories.]
-In \emph{How Compliance Composes}, Proposition~2.6 combines attributable records (Section~2.3).
-Proposition~5.13 preserves local decisions and Lemma~5.14 preserves evidence of origin (Section~5.5).
+In \emph{How Compliance Composes}, Proposition~2.6 combines the source records without losing their attribution (Section~2.3).
+In Section~5.5, Proposition~5.13 preserves local decisions and Lemma~5.14 preserves evidence of origin.
 Section~5.6, Theorem~5.21, gives lossless contextual composition.
 Section~5.7, Theorem~5.25, gives finite institutional route equivalence.
 
 \item[Observation and policy composition.]
-In \emph{The Sovereign Jurisdiction Network}, Propositions~5.1, 5.3, 5.5 and~5.6 cover linear disclosure, concurrent releases, public changes and visible outputs.
+In \emph{The Sovereign Jurisdiction Network}, Propositions~5.1, 5.3, 5.5, and~5.6 cover linear disclosure, concurrent releases, public changes, and visible outputs.
 Propositions~5.9 and~5.10 concern permissions and joint choice.
-Sections~5.5.1--5.5.2 treat randomised policies and complete histories.
+Sections~5.5.1--5.5.2 give the separate randomised-policy and complete-history conditions.
 
-\newpage
 \item[Accession and reserved capacity.]
 \emph{Accession Networks}, Section~4.1, states H1--H5, and Section~4.2 proves Theorem~4.5.
 Proposition~4.7 in Section~4.3 tests whether common terms preserve bilateral grades.
@@ -377,11 +371,11 @@ Proposition~6.1 in Section~6.3 compares execution under the two constructions.
 Section~7.8 gives Propositions~7.12--7.13 and Examples~7.14--7.15 on qualified time, service funding, and collateral.
 \end{description}
 
-Section~10 of each paper states the assumptions behind its results.
+The written proofs establish their stated implications.
 The finite checks cover their supplied models and inputs.
-To reproduce South's decision, the registry must retain authentic records and apply the governing instrument faithfully.
-The disclosure test requires a complete account of what the recipient can observe.
-The schedule depends on the providers performing the work on time.
+Reproducing South's decision requires a durable record of the authentic evidence and a faithful reading of the governing instrument.
+The disclosure test requires a complete account of what the recipient can observe, and the schedule in Section~7.8 of \emph{Accession Networks} depends on timely delivery of the inputs and on the providers doing the work in the reserved slots.
+The papers' status sections retain these boundaries: Section~10 in each of the three references.
 
 \begin{thebibliography}{9}
 \bibitem{sjn}
