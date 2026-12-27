@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-27T22:55:48Z</updated>
+  <updated>2026-12-27T22:56:01Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -2625,24 +2625,24 @@ F_j&amp;=a_jC_{n_j}-b_jC_{k_j}+(2a_j-b_j)G.
     <title type="text">Corporate Governance Is a Protocol</title>
     <link href="https://raeez.com/governance-as-code.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/governance-as-code.html</id>
-    <updated>2026-12-27T13:43:02Z</updated>
+    <updated>2026-12-27T22:56:01Z</updated>
     <summary type="text">How explicit voting rules, current authority, and signed evidence make corporate decisions verifiable across different legal systems.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:ea513deaf0bae245</dc:identifier>
+    <dc:identifier>urn:sha256:89be57f9a3a18485</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>Quorum, delegation, and the evidence behind a corporate decision</em></p>
   
-<p>A seven-seat board has two vacancies. Three directors attend a meeting and all three support a motion. Have they authorized the action?</p>
+<p>A seven-seat board has two vacancies. Three directors attend a meeting and all three support a motion. Have they authorised the action?</p>
 <p>The answer depends on what the quorum counts. A majority of filled seats requires three directors. A majority of prescribed seats requires four. The same attendance and unanimous vote can therefore produce different results under different governing documents.</p>
-<p>Abstentions create another distinction. Five directors attend, two vote in favor, one votes against, and two abstain. The motion has a majority of votes cast. It lacks a majority of directors present.</p>
+<p>Abstentions create another distinction. Five directors attend, two vote in favour, one votes against, and two abstain. The motion has a majority of votes cast. It lacks a majority of directors present.</p>
 <p>Corporate governance turns on these details. Articles, bylaws, shareholder agreements, and statutes determine who may act, who must participate, and which approvals an action requires. Software that prepares resolutions, collects votes, or submits filings needs an exact account of those rules. A voting fraction alone leaves most of the decision unspecified.</p>
 <section id="what-a-vote-counts" class="level2">
 <h2>What a vote counts</h2>
 <p>Florida’s ordinary board defaults illustrate both cases, assuming equal voting rights. Quorum requires a majority of the prescribed number of directors. Approval requires a majority of directors present when the vote occurs, with quorum present. The articles or bylaws can vary the quorum and raise the approval threshold, subject to statutory limits and exceptions. Under the defaults, the three-director meeting lacks quorum, and the two-to-one vote among five attendees fails. <a href="https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&amp;URL=0600-0699/0607/Sections/0607.0824.html">Florida Statutes §607.0824</a>.</p>
 <p>Other decisions use other denominators. At a Cayman general meeting, a special resolution requires at least two-thirds of the votes cast by eligible members in person or by permitted proxy, unless the articles require more. A poll follows members’ voting entitlements, which may differ from a headcount. Abstentions are excluded. Delaware’s ordinary charter-amendment rule calls for a majority of the voting power of all outstanding stock entitled to vote, subject to statutory exceptions, required class votes, and any higher charter threshold. Eligible shares left unvoted remain in that denominator. <a href="https://delcode.delaware.gov/title8/c001/sc08/index.html#242">Delaware General Corporation Law §242</a>.</p>
-<p>A governance specification must distinguish prescribed seats, filled seats, directors present, votes cast, and outstanding voting shares. It must also identify eligibility, voting weight, class rights, and the applicable exceptions. Two rules can use the same fraction and authorize different actions.</p>
+<p>A governance specification must distinguish prescribed seats, filled seats, directors present, votes cast, and outstanding voting shares. It must also identify eligibility, voting weight, class rights, and the applicable exceptions. Two rules can use the same fraction and authorise different actions.</p>
 <p>Notice has its own purpose and source. Florida permits regular board meetings without notice by default. Special meetings generally require at least two days’ notice, unless the articles or bylaws provide otherwise. The notice identifies the date, time, and place. Faster vote collection leaves that requirement intact. Unless they waive notice, directors still need the prescribed opportunity to attend the meeting and consider the matter there. <a href="https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&amp;URL=0600-0699/0607/Sections/0607.0822.html">Florida Statutes §607.0822</a>.</p>
-<p>For a Cayman special resolution at a meeting, notice must announce the intention to propose it as such. The company’s regulations govern the notice period. Where the model articles in Table A supply the rule, they require at least seven days’ notice unless every member entitled to notice agrees to a shorter period. The Act’s five-day fallback concerns companies with no regulation on summoning general meetings. A separate written procedure is available where the articles authorize it. It requires the signatures of all members entitled to vote at a general meeting. <a href="https://legislation.gov.ky/cms/images/LEGISLATION/PRINCIPAL/1961/1961-0003/1961-0003_2026%20Revision.pdf">Cayman Companies Act, sections 22, 60–61 and Table A</a>.</p>
+<p>For a Cayman special resolution at a meeting, notice must announce the intention to propose it as such. The company’s regulations govern the notice period. Where the model articles in Table A supply the rule, they require at least seven days’ notice unless every member entitled to notice agrees to a shorter period. The Act’s five-day fallback concerns companies with no regulation on summoning general meetings. A separate written procedure is available where the articles authorise it. It requires the signatures of all members entitled to vote at a general meeting. <a href="https://legislation.gov.ky/cms/images/LEGISLATION/PRINCIPAL/1961/1961-0003/1961-0003_2026%20Revision.pdf">Cayman Companies Act, sections 22, 60–61 and Table A</a>.</p>
 </section>
 <section id="separate-the-rules-from-their-execution" class="level2">
 <h2>Separate the rules from their execution</h2>
@@ -2666,21 +2666,21 @@ F_j&amp;=a_jC_{n_j}-b_jC_{k_j}+(2a_j-b_j)G.
 ; regulatory ; close</code></pre>
 <p>These are workflow sketches. Their steps acquire meaning from the applicable rules. The first assumes that the board still has a quorum when it votes and that the motion passes. The finite fragment of workflow notation used here also permits branches whose conditions are known when execution reaches them. It excludes recursion, communication between parallel branches, and nondeterministic choice.</p>
 <p>Conditional board approval can fit this fragment. The board approves subject to regulatory clearance. Its resolution supports the application, and closing waits for clearance. The sequence is <code>board ; regulatory ; close</code>, with the closing condition checked after the regulator answers.</p>
-<p>A joint venture may require different approvals from three entities. A recognition agreement may require each jurisdiction to complete its own adoption procedure. Each participant supplies its own authorized act. A protocol vote among software operators cannot replace a required board, shareholder, or sovereign approval.</p>
+<p>A joint venture may require different approvals from three entities. A recognition agreement may require each jurisdiction to complete its own adoption procedure. Each participant supplies its own authorised act. A protocol vote among software operators cannot replace a required board, shareholder, or sovereign approval.</p>
 <p>There are two separate combination rules here. Combining approvals requires every necessary approval to hold. Combining compliance evidence retains every applicable restriction. On the simple scale NonCompliant, Pending, and Compliant, the combined grade for each question is the strictest that applies.</p>
-<p>The full record also retains applicability, exemptions, evidence, and reserved local decisions. A favorable result for one participant cannot remove another participant’s applicable prohibition. <a href="https://research.momentum.inc/papers/how-compliance-composes.html">How Compliance Composes</a> develops that richer record and the conditions governing its combination.</p>
+<p>The full record also retains applicability, exemptions, evidence, and reserved local decisions. A favourable result for one participant cannot remove another participant’s applicable prohibition. <a href="https://research.momentum.inc/papers/how-compliance-composes.html">How Compliance Composes</a> develops that richer record and the conditions governing its combination.</p>
 </section>
 <section id="authority-must-still-exist-when-used" class="level2">
 <h2>Authority must still exist when used</h2>
 <p>A board decides collectively. An officer acts within delegated authority. A service provider may have a specific filing mandate. Corporate groups can also grant powers across entities where the relevant instruments permit them.</p>
-<p>An authority graph records these relationships. Each directed connection names the grantor, delegate, matters, permitted actions, and validity conditions. A cross-entity delegation also identifies its institutional basis. A program acting for an officer can trace its authority through the officer’s grant to the board’s authorization.</p>
+<p>An authority graph records these relationships. Each directed connection names the grantor, delegate, matters, permitted actions, and validity conditions. A cross-entity delegation also identifies its institutional basis. A program acting for an officer can trace its authority through the officer’s grant to the board’s authorisation.</p>
 <p>Resolving that chain once is insufficient for a later act. A delegation can expire or be revoked while a filing waits in a queue. When it changes the record, the system must check the authority required at that point, its scope, and the facts on which permission depends. A delegate can pass on only the powers it received, and only with authority to delegate them.</p>
-<p><a href="https://research.momentum.inc/papers/programmable-institutions.html#the-smallest-example">Programmable Institutions</a> gives a concrete example. A secretary’s delegation expires at 17:00. Preparation at 16:59 cannot authorize a record change at 17:01. The registrar checks authority when committing the change.</p>
+<p><a href="https://research.momentum.inc/papers/programmable-institutions.html#the-smallest-example">Programmable Institutions</a> gives a concrete example. A secretary’s delegation expires at 17:00. Preparation at 16:59 cannot authorise a record change at 17:01. The registrar checks authority when committing the change.</p>
 <p>Some decisions also require judgment. A rule may demand satisfactory evidence, a fitness determination, or an approval by a named office. <a href="https://research.momentum.inc/papers/lex.html">Lex</a> records the exact unanswered question, permitted answers, and authority entitled to answer. The signed answer binds the request, rule, and supporting context. If the question changes, reusing the earlier answer requires permission and evidence that the answer still applies. Waiting longer cannot supply the missing judgment.</p>
 </section>
 <section id="preserve-the-evidence-behind-the-count" class="level2">
 <h2>Preserve the evidence behind the count</h2>
-<p>A secretary can check attendance in a room. An electronic process needs evidence of who was eligible, who was present, and what each person authorized.</p>
+<p>A secretary can check attendance in a room. An electronic process needs evidence of who was eligible, who was present, and what each person authorised.</p>
 <p>In this procedure, each vote is a signed attestation naming the company, decision, motion, choice for each voting right, and specification hash. Verification checks the signature, eligibility, and timing. After applying valid changes and revocations, it counts each voting entitlement at most once in each tally to which it belongs. Where the rules permit proxy voting, it verifies the principal, the proxy holder, the voting weight, and the scope and validity of the proxy when used. Quorum and approval use the declared bases. The approval record retains individual attribution so an auditor can establish who voted and how. <a href="https://delcode.delaware.gov/title8/c001/sc07/index.html#212">Delaware General Corporation Law §212</a>.</p>
 <p>Four dependencies determine what this verification establishes:</p>
 <ul>
