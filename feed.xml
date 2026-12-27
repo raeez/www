@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-27T22:55:32Z</updated>
+  <updated>2026-12-27T22:55:48Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -3028,19 +3028,19 @@ F_j&amp;=a_jC_{n_j}-b_jC_{k_j}+(2a_j-b_j)G.
     <title type="text">Capital as a Compliance Problem</title>
     <link href="https://raeez.com/capital-layer.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/capital-layer.html</id>
-    <updated>2026-12-27T13:20:13Z</updated>
+    <updated>2026-12-27T22:55:48Z</updated>
     <summary type="text">How instrument types, ownership histories, and regulatory checks fit together through a capital event.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:bb1eec74f0f085f1</dc:identifier>
+    <dc:identifier>urn:sha256:97ce7fa6584219db</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>Exact records for issuing, transferring, and administering capital</em></p>
   
-<p>A company raising capital must establish what it can issue, who can receive it, and which approvals and obligations the transaction creates. The capitalization table supplies the quantities and ownership records that those decisions use.</p>
+<p>A company raising capital must establish what it can issue, who can receive it, and which approvals and obligations the transaction creates. The capitalisation table supplies the quantities and ownership records that those decisions use.</p>
 <p>An issuance can activate securities, corporate, tax, and beneficial ownership requirements together. Investor screening and the source of funds add further questions. Each domain applies its own rules to the same transaction.</p>
 <p>The useful unit of analysis is therefore the capital event: a particular instrument or share class, action, set of parties, and effective time. A system that understands those fields, the transaction terms, and the applicable rules can identify the required evaluations and preserve their results. Its first task is to make the underlying record exact.</p>
 <section id="start-with-the-quantities" class="level2">
 <h2>Start with the quantities</h2>
-<p>A capitalization table records authorised, issued, and outstanding shares by class, along with reservations and individual holdings. Its arithmetic must agree at every update. Under a declared reservation convention, authorised shares cover those already issued, including treasury shares, and those reserved for new issues. The holdings outside treasury sum to the outstanding total, and each grant from an option pool draws on that reserve under the plan’s rules.</p>
+<p>A capitalisation table records authorised, issued, and outstanding shares by class, along with reservations and individual holdings. Its arithmetic must agree at every update. Under a declared reservation convention, authorised shares cover those already issued, including treasury shares, and those reserved for new issues. The holdings outside treasury sum to the outstanding total, and each grant from an option pool draws on that reserve under the plan’s rules.</p>
 <p>An incorrect denominator changes more than a displayed percentage. It can conceal a holding above a disclosure threshold, just as omitting treasury shares can conceal an issue above the authorised limit. Parallel edits, transcription errors, and inconsistent conversion assumptions can therefore alter a legal determination.</p>
 <p>The record should use exact units and declared rounding rules. Integer share counts remain integers. Decimal prices and monetary amounts retain their specified precision throughout entry, calculation, and storage. Fractional ratios need an exact representation or an explicit rounding rule at the point the terms require it. Binary floating-point approximations should never silently determine a legal threshold.</p>
 <p>Fully diluted shares also need a stated convention. One convention counts options and warrants at their full exercisable quantity. A convertible note or SAFE, a simple agreement for future equity, needs the conversion terms and inputs that determine its projected share count. A cap-based projection declares that assumption and retains the inputs used to calculate it.</p>
@@ -3227,7 +3227,7 @@ F_j&amp;=a_jC_{n_j}-b_jC_{k_j}+(2a_j-b_j)G.
 <p>Some defects have a defined route to cure. Delaware law, for example, provides procedures for ratifying certain defective corporate acts and validating stock. Those procedures have their own requirements for resolutions, voting, notice, and filing. Once effective, ratification can cure the specified defect as of the date of the act. It gives a proposed act no advance exemption from its required authorisation. <a href="https://delcode.delaware.gov/title8/c001/sc06/#204">Delaware General Corporation Law §204</a>.</p>
 <p>Other remediation can involve a rescission process, a late filing, or an amended tax return, under the applicable rules. The record must identify the remedy, its authority, and when it takes effect. The existence of a possible remedy cannot stand in for a satisfied condition.</p>
 <p>Sanctions evaluation must resolve applicable licences and exemptions before deciding whether the action can proceed. A US bank, for example, must reject a prohibited payment unless it is required to block the funds. OFAC can impose civil penalties under a strict-liability standard, including where the person lacked knowledge of the prohibition. This makes accurate applicability, evidence, and current-use checks consequential. <a href="https://ofac.treasury.gov/media/936221/download?inline=">OFAC’s account of its liability standard</a>.</p>
-<p>The remedy can also depend on the authority. Under 31 C.F.R. §594.202, covered prohibited transfers of blocked property are null and void. The provision permits validation through the specified license or authorization. Its separate protection for a qualifying holder requires findings about conduct and knowledge, together with a prompt report. A report alone establishes neither of the other conditions. <a href="https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol3/pdf/CFR-2025-title31-vol3-sec594-202.pdf">31 C.F.R. §594.202(a), (c), and (d)</a>.</p>
+<p>The remedy can also depend on the authority. Under 31 C.F.R. §594.202, covered prohibited transfers of blocked property are null and void. The provision permits validation through the specified licence or authorisation. Its separate protection for a qualifying holder requires findings about conduct and knowledge, together with a prompt report. A report alone establishes neither of the other conditions. <a href="https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol3/pdf/CFR-2025-title31-vol3-sec594-202.pdf">31 C.F.R. §594.202(a), (c), and (d)</a>.</p>
 <p>Execution also needs current authority when the institution or provider acts. An approval recorded earlier retains its historical meaning after a relevant revocation. It authorises a later action only to the extent the governing authority makes it sufficient for that use. <a href="https://research.momentum.inc/papers/op.html">Op</a> supplies the execution model for these checks and external outcomes.</p>
 <p>Recording an event that already took legal effect is a distinct operation. The register needs the effective event, its authoritative evidence, and the time of recording. A reporting or recordkeeping defect can remain visible alongside that event. This distinction allows an accurate history while keeping the permission to initiate a new transaction subject to its own conditions.</p>
 <p>The same separation applies to dividends and redemptions. The declaration of a cash dividend specifies what the company owes, while the share terms and applicable law determine when a redemption payment falls due. A payment instruction tells the provider what to pay. Provider evidence establishes the reported performance, while beneficiary receipt requires the relevant evidence of receipt. A partial payment leaves the remaining obligation in the record. Refusal or expiry of an execution request does not itself discharge that obligation.</p>

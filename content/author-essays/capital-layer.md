@@ -1,6 +1,6 @@
 # Capital as a Compliance Problem
 
-A company raising capital must establish what it can issue, who can receive it, and which approvals and obligations the transaction creates. The capitalization table supplies the quantities and ownership records that those decisions use.
+A company raising capital must establish what it can issue, who can receive it, and which approvals and obligations the transaction creates. The capitalisation table supplies the quantities and ownership records that those decisions use.
 
 An issuance can activate securities, corporate, tax, and beneficial ownership requirements together. Investor screening and the source of funds add further questions. Each domain applies its own rules to the same transaction.
 
@@ -8,7 +8,7 @@ The useful unit of analysis is therefore the capital event: a particular instrum
 
 ## Start with the quantities
 
-A capitalization table records authorised, issued, and outstanding shares by class, along with reservations and individual holdings. Its arithmetic must agree at every update. Under a declared reservation convention, authorised shares cover those already issued, including treasury shares, and those reserved for new issues. The holdings outside treasury sum to the outstanding total, and each grant from an option pool draws on that reserve under the plan's rules.
+A capitalisation table records authorised, issued, and outstanding shares by class, along with reservations and individual holdings. Its arithmetic must agree at every update. Under a declared reservation convention, authorised shares cover those already issued, including treasury shares, and those reserved for new issues. The holdings outside treasury sum to the outstanding total, and each grant from an option pool draws on that reserve under the plan's rules.
 
 An incorrect denominator changes more than a displayed percentage. It can conceal a holding above a disclosure threshold, just as omitting treasury shares can conceal an issue above the authorised limit. Parallel edits, transcription errors, and inconsistent conversion assumptions can therefore alter a legal determination.
 
@@ -104,7 +104,7 @@ Other remediation can involve a rescission process, a late filing, or an amended
 
 Sanctions evaluation must resolve applicable licences and exemptions before deciding whether the action can proceed. A US bank, for example, must reject a prohibited payment unless it is required to block the funds. OFAC can impose civil penalties under a strict-liability standard, including where the person lacked knowledge of the prohibition. This makes accurate applicability, evidence, and current-use checks consequential. [OFAC's account of its liability standard](https://ofac.treasury.gov/media/936221/download?inline=).
 
-The remedy can also depend on the authority. Under 31 C.F.R. §594.202, covered prohibited transfers of blocked property are null and void. The provision permits validation through the specified license or authorization. Its separate protection for a qualifying holder requires findings about conduct and knowledge, together with a prompt report. A report alone establishes neither of the other conditions. [31 C.F.R. §594.202(a), (c), and (d)](https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol3/pdf/CFR-2025-title31-vol3-sec594-202.pdf).
+The remedy can also depend on the authority. Under 31 C.F.R. §594.202, covered prohibited transfers of blocked property are null and void. The provision permits validation through the specified licence or authorisation. Its separate protection for a qualifying holder requires findings about conduct and knowledge, together with a prompt report. A report alone establishes neither of the other conditions. [31 C.F.R. §594.202(a), (c), and (d)](https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol3/pdf/CFR-2025-title31-vol3-sec594-202.pdf).
 
 Execution also needs current authority when the institution or provider acts. An approval recorded earlier retains its historical meaning after a relevant revocation. It authorises a later action only to the extent the governing authority makes it sufficient for that use. [Op](https://research.momentum.inc/papers/op.html) supplies the execution model for these checks and external outcomes.
 
