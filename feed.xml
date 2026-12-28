@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-28T09:38:15Z</updated>
+  <updated>2026-12-28T09:43:08Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -3165,10 +3165,10 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
     <title type="text">The Asset Virtual Machine</title>
     <link href="https://raeez.com/smart-asset-vm.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/smart-asset-vm.html</id>
-    <updated>2026-12-28T08:37:48Z</updated>
+    <updated>2026-12-28T09:43:08Z</updated>
     <summary type="text">How asset programs connect issuance and transfer to required decisions, authorised writes, and a checkable execution record.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:537cf10d42e0af91</dc:identifier>
+    <dc:identifier>urn:sha256:bba94e1f2deaa590</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>How an asset carries its rules and the record of each decision</em></p>
   
@@ -3179,11 +3179,10 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <section id="carrying-the-checks-with-the-asset" class="level2">
 <h2>Carrying the checks with the asset</h2>
 <p>Suppose a digital token represents the share. Token standards already make restrictions part of ordinary transfers. <a href="https://github.com/SecurityTokenStandard/EIP-Spec/blob/master/eip/eip-1400.md">ERC-1400</a> describes transfer status codes, while <a href="https://github.com/ethereum/EIPs/issues/1404">ERC-1404</a> defines functions for detecting and explaining restrictions. <a href="https://ercs.ethereum.org/ERCS/erc-3643">ERC-3643</a> connects ordinary transfers to an identity registry and a compliance contract, which may be modular. These mechanisms give the token contract that handles the transfer a defined place to check eligibility.</p>
-<p>An asset virtual machine uses an interpreter to carry out the instructions in the asset’s programs. For each decision the machine must record the exact question, the governing program, the evidence used and the answer. Its execution rules must cover rejection, missing approvals and failed runs.</p>
+<p>An asset virtual machine extends this approach to the record of a decision. It uses an interpreter to carry out the instructions in the asset’s programs. For each decision the machine must record the exact question, the governing program, the evidence used and the answer. Its execution rules must cover rejection, missing approvals and failed runs.</p>
 <p>The issuance program reads the relevant compliance records and the machine issues a receipt that ties the decision to the share. The receipt identifies the issuer, recipients, jurisdiction, evaluation time, governing programs and evidence. When the transfer program runs, the machine issues a second receipt for the new context. A receiving institution can inspect both decisions and determine which evidence its rules accept.</p>
-<p>Metering lets the machine limit computation, and complete mediation routes every protected action through the required checks.</p>
-<p>A hash, or digest, is a value calculated from the contents of a program or record. In a hash chain, the digest of one receipt forms part of the next. Anyone who keeps an independent copy of the latest digest can detect changes to the recorded history. How can the machine combine these three established methods while identified institutions retain legal and operational authority over the asset?</p>
-<p>A receipt identifies the program by its digest. The institution needs that program to reflect the governing instruments faithfully and the asset’s declared requirements to match the rules.</p>
+<p>The mechanisms are established. Metering lets the machine limit computation. Complete mediation routes every protected action through the checks that govern it. A hash, or digest, is a value calculated from the contents of a program or record, and in a hash chain the digest of one receipt forms part of the next. Anyone who keeps an independent copy of the latest digest can detect changes to the recorded history. The design question is how to combine the three around an asset whose legal and operational authority remains with identified institutions.</p>
+<p>A digest identifies the program named in a receipt. The institution still needs a sound translation from the governing instruments into that program, and the asset’s declared requirements must accurately represent the applicable rules.</p>
 </section>
 <section id="keeping-the-decisions-distinct" class="level2">
 <h2>Keeping the decisions distinct</h2>
@@ -3197,7 +3196,7 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <p>The institution runs the asset program in software called the parent runtime. The program proposes changes, and the parent controls every durable change to the business record.</p>
 <p>A transfer program can calculate a quantity, assemble evidence and request a change of owner. A sanctions snapshot identifies the versions of the list and rules used to screen the parties to the transfer. The parent checks the request against that snapshot, the parties affected, the admission evidence, authority over the asset and the current record.</p>
 <p>The request also says what may be done if a payment or other external action needs correcting. The parent checks that declaration before committing the change. It consumes the request once and issues a receipt for the committed change or failure.</p>
-<p>The program’s own calculations can yield a provisional result. Changes to its storage must still go through the parent whenever they affect the durable business record. Otherwise the asset could alter the facts used to assess its transfer.</p>
+<p>The program’s own calculations can yield a provisional result. Changes to its storage must still go through the parent whenever they affect the durable business record. Otherwise, an asset could alter the facts against which its own transfer is assessed.</p>
 <p>A gate program reads the relevant records and returns a decision. It cannot alter them to secure approval. The request to change the owner comes from the transfer program, which serves as the business program in this example.</p>
 <p>The asset’s declared record binds the digest of each gate program. Only after every required gate admits the action does the parent run the discretionary steps in the business program. The receipt for each call to the business program binds the gate receipts for that call. An examiner can check which gates ran, in what order and for which call.</p>
 <p>Authority can change between preparation and use, so the parent applies relevant policy changes and revocations before the program resumes. A dispatch service sends requests to outside providers, including requests for payment. It needs today’s authority to send a request prepared yesterday. The service checks authority and sanctions when it selects the request and again when it sends it.</p>
@@ -3211,13 +3210,13 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <p>The provider may pay only part of the amount due on redemption. Once the institution has authenticated evidence of that payment, it records the confirmed amount and the resulting balance. It also records whether further payment under the original instruction has been ruled out.</p>
 <p>Retries and reallocations require authority and protection against duplicate execution. A retry carries the original amount and identifier, and the provider must treat it as the same instruction however late it arrives. Reallocating the balance must wait until the amount paid is known and the provider can pay no more under that instruction.</p>
 <p>Whether the original payment request or a retry is refused, the governing terms still determine the holder’s entitlement. Refusal alone neither pays nor extinguishes the claim.</p>
-<p>In <a href="https://research.momentum.inc/papers/op.html">Op’s provider and reversal models</a>, a refund is a new payment initiated by the recipient. Like any correction, it adds an event to the history. A provider reversal, a legal unwind and compensation are distinct responses, each requiring its own authority and evidence. Compensation preserves the original event and can restore a specified business condition when its contract and outcome establish that condition.</p>
+<p>Correction adds another event. In <a href="https://research.momentum.inc/papers/op.html">Op’s provider and reversal models</a>, a refund is a new payment initiated by the recipient. A provider reversal, a legal unwind and compensation are distinct responses, each requiring its own authority and evidence. Compensation preserves the original event and can restore a specified business condition when its contract and outcome establish that condition.</p>
 </section>
 <section id="bounding-an-active-run" class="level2">
 <h2>Bounding an active run</h2>
 <p>An asset program must release the systems running it whether or not the provider has confirmed payment. The runtime must enforce a declared allowance even for hostile or defective programs. If the next step would exceed it, execution stops with a failure receipt.</p>
 <p>Gas is the accounting unit. With a finite, non-increasing budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G\geq 0</annotation></semantics></math> and a fixed minimum charge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> charged steps cost at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">nc</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>c</mi><mo>≤</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">nc\leq G</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is an integer, it cannot exceed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>G</mi><mi>/</mi><mi>c</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor G/c\rfloor</annotation></semantics></math>, the quotient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">G/c</annotation></semantics></math> rounded down to a whole number. A budget of 10,000,000 at a minimum charge of 2 permits at most 5,000,000 charged steps.</p>
-<p>Even a limit of one step gives no assurance that the step will finish. The runtime must therefore limit the work in each step, including checks by the host system that runs the program.</p>
+<p>Reaching a receipt requires more than counting those steps. Even a limit of one step gives no assurance that the step will finish. The runtime must therefore limit the work in each step, including checks by the host system that runs the program.</p>
 <p>To guarantee a receipt, the runtime must eventually take the next local step whenever one is available. It must also bound any uncharged administrative work and reserve enough resources to record termination. Waiting for an external event must suspend active computation. Gas prices alone cannot guarantee a receipt because the implementation must also meet these requirements.</p>
 <p>The illustrative schedule below uses one meter for computation and institutional work. It lists separate charges for checking Merkle proofs and zero-knowledge proofs.</p>
 <table>
@@ -3275,7 +3274,7 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 </tbody>
 </table>
 <p>The schedule assigns separate charges to the work the machine does and to requests for institutional evaluation. A durable change to storage incurs both charges, one for the operation and one for the parent’s evaluation of the write request. Verifying a zero-knowledge proof can take more computation than reading a compliance record. A write request can demand more work from the institution than either operation.</p>
-<p>Under this schedule, totals below 100,000 exclude institutional write requests and those below 10,000 also exclude compliance reads. A larger total does not tell us which operations ran. For instance, 5,000,000 could cover the charges for 500 compliance reads or 50 institutional write requests. Other work draws on the same allowance. The receipt tells the examiner which checks and requests the program actually made.</p>
+<p>The meter supplies a useful one-sided inference. Under this schedule, totals below 100,000 exclude institutional write requests and those below 10,000 also exclude compliance reads. A larger total does not tell us which operations ran. For instance, 5,000,000 could cover the charges for 500 compliance reads or 50 institutional write requests. Other work draws on the same allowance. The receipt tells the examiner which checks and requests the program actually made.</p>
 <p>The limit on charged steps per active run sets no deadline for providers or approvals. A suspended program can resume with a fresh budget, and authorised resumptions can continue indefinitely.</p>
 </section>
 <section id="evidence-that-another-party-can-check" class="level2">
@@ -3296,7 +3295,7 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <p>A board vote or regulatory approval can take days. A program awaiting either decision suspends with a receipt naming the required approvers, threshold, deadline and action they would authorise. The record ties each approval to the specific request for that action.</p>
 <p>The runtime can resume the saved computation with current authority and evidence checks if the required approvals arrive in time. The governing policy can instead close the request at the deadline. Recording expiry requires both a clock event signalling that the deadline has arrived and a running service to process that event.</p>
 <p>When the deadline for a provider’s reply passes, the parent can record the delay or make a separate cancellation request where the rules allow. The original request still requires an authenticated outcome. Silence cannot establish that an external payment failed, succeeded, or became safe to repeat.</p>
-<p>The share’s history identifies the authority for issue, the evidence for the transfer six months later and reasons for any refusal. It distinguishes payments known to be outstanding from those awaiting confirmation. The holder, institution and examiner can follow that record and act on it within their authority.</p>
+<p>The share’s history can then answer concrete questions. It identifies the authority for issue, the evidence for the transfer six months later and reasons for any refusal. It distinguishes payments known to be outstanding from those awaiting confirmation. The holder, institution, and examiner can follow the same record and act on it as their authority allows.</p>
 </section>
 
             
