@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-28T20:06:06Z</updated>
+  <updated>2026-12-28T20:25:07Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -3777,10 +3777,10 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
     <title type="text">Hybrid Post-Quantum Signatures</title>
     <link href="https://raeez.com/hybrid-post-quantum-signatures.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/hybrid-post-quantum-signatures.html</id>
-    <updated>2026-12-28T19:59:22Z</updated>
+    <updated>2026-12-28T20:25:07Z</updated>
     <summary type="text">A design for signing long-lived records under different cryptographic assumptions and renewing their protection over time.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:89a3234f9a020e64</dc:identifier>
+    <dc:identifier>urn:sha256:21a507a7f5606805</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>Keeping institutional records verifiable as cryptographic schemes age</em></p>
   
@@ -3851,7 +3851,7 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <p>On 30 August 2017 a group of researchers told the Estonian Information System Authority that the chips in some of the country’s identity cards made weak keys. From the public key, with enough computing power, the private one could be calculated, and more than half the population held such a card. On 3 November the certificates of about 740,000 cards were suspended, and by 8 December 327,000 people in all had renewed theirs. They could do so from home or at a police service point. The state’s <a href="https://www.ria.ee/sites/default/files/documents/2022-11/Roca-vulnerability-and-eID-lessons-learned-2018.pdf">own review</a> says why it did not end worse: the card had more than one kind of cryptography in it, so there was something to change to. The warning had also given Estonia time to act before any known misuse.</p>
 <p>An archive needs the same two things, a scheme that still stands and a renewal in time. Its custodian can preserve the original record and signature without another evaluation by the issuer. While the evidence is still trustworthy, the custodian re-anchors it: a fresh witness under a successor scheme is appended and attests to what has been retained. A trusted timestamp, for example, shows that the signed record it covers existed by the stated time.</p>
 <p>Suppose the custodian obtains a trusted timestamp in 2026 that covers both the sanctions attestation and its Ed25519 signature. Beside the signed record the archive stores the timestamp and the evidence that links the key to the issuer, with the certificates and the revocation information that a successor needs to validate both. The custodian renews the timestamp before its certificate becomes invalid or its algorithms weaken. The next custodian checks the whole history against the archive’s policy. Each timestamp must have been valid when its successor was issued, and the last must still be valid. Then the attestation that existed in 2026 can be told from a forgery first produced in 2040. A renewal made after the protection has failed cannot by itself establish which earlier records were authentic. Timing is part of the security condition.</p>
-<p><a href="https://www.rfc-editor.org/rfc/rfc4998.html#section-5">RFC 4998</a> distinguishes the renewal of timestamps from the renewal of the hash protection underneath. While the archive’s hash algorithm remains sound, the custodian can obtain a new timestamp on the hash of the previous token, and the timestamps form a chain whose hash trees all use that algorithm. Signing a record’s old digest again would retain the old weakness. So before the algorithm weakens, the custodian uses a successor to hash each object and, separately, the encoded sequence of its earlier timestamp chains. A timestamp covering the new hashes starts a new chain.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4998.html#section-5">RFC 4998</a> distinguishes the renewal of timestamps from the renewal of the hash protection underneath. While the archive’s hash algorithm remains sound, the custodian can obtain a new timestamp on the hash of the previous token, and the timestamps form a chain whose hash trees all use that algorithm. Signing a record’s old digest again would retain the old weakness. So before the algorithm weakens, the custodian uses a successor to hash each object and, separately, the encoded sequence of its earlier timestamp chains. For each object the custodian hashes the two digests together, and a timestamp covering the resulting hashes starts a new chain.</p>
 <p>An archive that rests on one scheme may have to renew the evidence for every record at short notice, before that scheme fails. A hybrid that requires every component to verify can lose the protection of one and stand on the others, so its custodian can do the same work as scheduled maintenance, provided that the remaining assumptions and the machinery of verification hold. The original hybrid signature needs no chain of renewals to resist forgery. As schemes are retired, the archive must also safeguard the chain and the evidence of when each renewal took place. It still needs intact records, securely bound keys, working verifiers and renewal in time.</p>
 <p>This works whether such a computer arrives in 2035, in 2045 or never. Either way, the three signatures alone take 11,229 bytes per record. Choose parameters and custody arrangements that let a successor verify, renew, and produce the record when it is challenged.</p>
 </section>
