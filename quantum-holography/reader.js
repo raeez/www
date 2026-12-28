@@ -2174,7 +2174,12 @@ QH_PARTS.start(function () {
     if (c) {
       var pn = partIds.indexOf(c.getAttribute('data-part')) + 1;
       posPart.textContent = pn ? fill(word('part'), { n: roman(pn) }) : '';
-      posChapter.textContent = fill(word('chapter-of'), { n: chapterNumber(c), total: chapterTotal });
+      var chapterText = fill(word('chapter'), { n: chapterNumber(c) });
+      var withTotal = fill(word('chapter-of'), { n: chapterNumber(c), total: chapterTotal });
+      if (withTotal.indexOf(chapterText) === 0) {
+        posChapter.textContent = chapterText;
+        posChapter.appendChild(element('span', 'reader-position-total', withTotal.slice(chapterText.length)));
+      } else { posChapter.textContent = withTotal; }
       posTitle.textContent = chapterTitle(c);
       setSection(currentSection ? headingText(sectionHeading(currentSection)) : '');
       var n = neighbours(c);
@@ -2405,6 +2410,7 @@ QH_PARTS.start(function () {
   }
   function scrollToEl(el) {
     if (!el || !el.scrollIntoView) return;
+    if (el.matches && el.matches('h2.mg-ch-title') && el.closest('.mg-ch-head')) el = el.closest('.mg-ch-head');
     measureBar(); /* the page's scroll padding follows the bar's height as it is now (a phone's running line) */
     try { el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) { el.scrollIntoView(true); }
   }
@@ -2475,6 +2481,12 @@ QH_PARTS.start(function () {
   }
   /* A target inside closed disclosures (a statement in a row of the reference) is shown by opening them. */
   function openAround(t) {
+    var aside = t.closest && t.closest('.mg-ch-aside');
+    if (aside && t !== aside && !aside.hasAttribute('data-open')) {
+      var toggle = aside.querySelector(':scope > .mg-aside-fold');
+      aside.setAttribute('data-open', '');
+      if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    }
     for (var d = t.parentNode && t.parentNode.closest ? t.parentNode.closest('details') : null; d;
          d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details') : null) {
       if (!d.open) d.open = true;
