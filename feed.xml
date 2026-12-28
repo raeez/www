@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-28T09:34:56Z</updated>
+  <updated>2026-12-28T09:38:15Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -2981,19 +2981,19 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
     <title type="text">How Rules Evolve</title>
     <link href="https://raeez.com/meta-evolution.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/meta-evolution.html</id>
-    <updated>2026-12-28T08:27:35Z</updated>
+    <updated>2026-12-28T09:38:15Z</updated>
     <summary type="text">How rule histories, retained evidence, and authorised transitions preserve earlier decisions while new legal frameworks take effect.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:e4599b55605edbb4</dc:identifier>
+    <dc:identifier>urn:sha256:85d4c3ab949fb2cc</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>Preserving decisions and unfinished work when the law changes</em></p>
   
 <p>A financial institution holds $3 million in capital. Its regulator raises the minimum requirement from $1 million to $5 million. The institution that met last month’s minimum now needs more capital, a different structure, or an exit.</p>
-<p>Investors, counterparties, and supervisors may have relied on the finding that it met the old minimum. They need to know which rule applied, what facts supported the decision and what the change means for work already under way.</p>
+<p>The earlier evaluation still matters. Investors, counterparties, and supervisors may have relied on the finding that the institution met the old minimum. They need to know which rule applied, what facts supported the decision and what the change means for work already under way.</p>
 <p>A rule system must keep those questions answerable even when the law changes the categories on which the decision rested.</p>
 <section id="preserve-the-decision-and-its-context" class="level2">
 <h2>Preserve the decision and its context</h2>
-<p>If the higher minimum applies only from today without transitional relief, the institution met last month’s requirement but fails today’s. Each result belongs in the record with its time and the rule and evidence behind it.</p>
+<p>If the higher minimum applies only from today without transitional relief, the institution met last month’s requirement but fails today’s. Both results belong in its record, each with its rule, evidence, and time.</p>
 <p>There are three different questions. What supported the recorded decision? How does the applicable law now assess the earlier event? What may the institution do today? A later law, judgment, or newly discovered fact can change the second or third answer without changing what the institution relied on.</p>
 <p><a href="https://research.momentum.inc/papers/lex.html#revocation-and-temporal-tagging">Lex</a>, a language for writing rules, gives each of these questions its own form. Historical reconstruction uses the rules and evidence recorded as grounds for the decision. A legal assessment names the governing policy and specifies the time at issue and the evidence to consider. To decide whether the institution may act now, Lex checks the proposed act and the stage at which authority must hold.</p>
 <p>Retroactive law makes the separation necessary. In <em>United States v. Carlton</em>, the Supreme Court upheld a tax amendment that changed the legal consequences of an earlier transaction. The Court considered the legitimate legislative purpose and noted that Congress had corrected the law promptly with only a modest period of retroactivity. <a href="https://www.govinfo.gov/content/pkg/USREPORTS-512/pdf/USREPORTS-512-26.pdf">Official judgment, pp. 30–35</a>.</p>
@@ -3013,10 +3013,10 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <h2>What replay requires</h2>
 <p>A reviewer replays a decision by running the original program on the recorded inputs and comparing its answer with the recorded result. This requires a stable reference to the exact rules used. With content addressing, a hash function computes that reference, or digest, from a single prescribed form of the rules (their canonical encoding).</p>
 <p>Two more digests identify the snapshot of the facts and the program, or evaluator. As the institution commits a decision to the record, it binds all three digests to the result and the relevant times. A collision-resistant hash function makes it infeasible to find two different inputs with the same digest. An independently retained digest of the whole record makes later alterations detectable if the digest was computed with such a function.</p>
-<p>The reviewer needs the rule text, facts, evaluator and any recorded external responses. With complete inputs, a deterministic evaluation that terminates reproduces the result or reveals a discrepancy.</p>
-<p>Even when a missing document prevents reconstruction, a retained receipt can still show the verdict. A digest alone cannot reproduce the original. <a href="https://research.momentum.inc/papers/programmable-institutions.html#retained-evidence">Programmable Institutions §6.2</a> therefore distinguishes successful verification from missing data, unavailable decryption keys, restricted disclosure and invalid evidence.</p>
+<p>Reconstruction also requires the materials behind those digests. The reviewer needs the rule text, facts, evaluator and any recorded external responses. With complete inputs, a deterministic evaluation that terminates reproduces the result or reveals a discrepancy.</p>
+<p>A digest alone cannot reproduce its missing contents. <a href="https://research.momentum.inc/papers/programmable-institutions.html#retained-evidence">Programmable Institutions §6.2</a> therefore distinguishes successful verification from missing data, unavailable decryption keys, restricted disclosure, and invalid evidence. A retained receipt can still show the verdict even when a missing document prevents reconstruction.</p>
 <p>That distinction matters when retention duties end or law permits deletion. The GDPR, for example, limits the right to erasure where processing is necessary to meet the controller’s obligations under EU or Member State law or to establish, exercise, or defend legal claims. Retention duties determine what must remain available and disclosure rules determine who may see it. When lawful deletion leaves a reviewer without a required snapshot of the facts, the system should record explicitly that the reviewer can no longer replay the decision. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR Article 17</a>.</p>
-<p>Replay can reproduce the recorded result exactly even if the rule was translated into code incorrectly. Reproducing a committed human judgement or an answer from an external source (an oracle) does not settle whether that input was true.</p>
+<p>Replay answers a precise question: do these recorded inputs produce this result under this evaluator? A badly translated rule can replay perfectly. A committed human judgement, or an answer from an external source (an oracle), can be reproduced as an input while its underlying truth remains disputed.</p>
 <p>Reconstructing a payment requires the system to read the record without sending payment instructions. Any new action requires its own current authority. Otherwise, an audit could repeat the act it was meant to inspect.</p>
 </section>
 <section id="some-replacements-change-the-question" class="level2">
@@ -3031,14 +3031,14 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <p>To show that a mapping is “complete” we check that every required status has a translation. The record should show which statuses have no translation. Substituting a default would hide the gap.</p>
 <p>Even a complete mapping may merge statuses. Calling it “lossless” requires evidence that it preserves the relevant propositions. To test for loss in a finite table, we group old statuses by their new status. Within each group we compare the answers to each question in turn. The new status alone tells us the answer exactly when all the old statuses in its group agree on it.</p>
 <p>The type system in <a href="https://research.momentum.inc/papers/lex.html#pack-evolution">Lex §3.3</a> defines a narrower kind of rule change called a <code>Rewrite</code>. A derivation witness records which rules support a conclusion. A <code>Rewrite</code> must meet the preservation and timing conditions and supply a new witness for every old one, even when the verdict changes. One untranslated witness violates that requirement. Lex still needs a separate construction for a partial translation that identifies each blocked case.</p>
-<p>When the question changes, talk of software migration can mislead. If translation fails, preserving the old answer in context may be right.</p>
+<p>When the question changes, talk of software migration can mislead. Preserving the old answer and its context can be the correct outcome even when translation fails.</p>
 </section>
 <section id="who-may-change-the-amendment-rule" class="level2">
 <h2>Who may change the amendment rule?</h2>
 <p>The procedures for changing rules are themselves rules. They identify who may propose an amendment, which approvals it needs, and how it takes effect. Hart called these rules of change. Ross and Suber examined the problem of a procedure amending its own authority.</p>
 <p>Constitutions differ in what they protect against amendment and on what legal grounds. Germany’s Basic Law protects the federal structure, the principle of Länder participation in legislation, and the principles of Articles 1 and 20. Article V of the United States Constitution requires a state’s consent to any amendment depriving it of equal suffrage in the Senate. <a href="https://www.gesetze-im-internet.de/gg/art_79.html">German Basic Law, Article 79</a>, <a href="https://www.archives.gov/federal-register/constitution/article-v.html">U.S. Constitution, Article V</a>.</p>
 <p>Under section 268 of New Zealand’s Electoral Act 1993, changing certain electoral provisions requires the support of three-quarters of all House members or a majority of valid referendum votes. As Parliament’s 2023 account explains, section 268 itself is outside that protection. An ordinary majority could in theory repeal it first, though using that route to circumvent the protection would be constitutionally improper. Under the orthodox account of UK parliamentary sovereignty, Parliament can change its predecessors’ laws, while conventions constrain how that power is used. <a href="https://www3.parliament.nz/en/visit-and-learn/how-parliament-works/parliamentary-practice-in-new-zealand-2023-by-chapter/chapter-14-the-basis-of-parliamentary-procedure/">New Zealand Parliamentary Practice, §14.2.6</a>, <a href="https://www.parliament.uk/site-information/glossary/parliamentary-sovereignty/">UK Parliament on sovereignty</a> and <a href="https://www.parliament.uk/site-information/glossary/conventions/">conventions</a>.</p>
-<p>Can an ordinary amendment to a computational rule system authorise itself to remove the conditions for its own adoption?</p>
+<p>For a computational rule system, the design question is concrete: can an ordinary amendment authorise itself to remove the conditions for its own adoption?</p>
 <p>One design fixes a minimum signature requirement outside the policy open to ordinary amendment. A validator accepts changes to protected clauses only after verifying the required signatures on the exact replacement. A proposal lowering the threshold must first satisfy the existing threshold.</p>
 <p>The <a href="https://research.momentum.inc/papers/sovereign-jurisdiction-network.html#sec:governance">Sovereign Jurisdiction Network</a> calls the protected clauses an entrenched floor. Its construction assumes institutional authority for the external signature requirement. An ordinary amendment cannot manufacture a missing signature if signatures are unforgeable.</p>
 <p>That protection depends on who controls the signing keys. If the required keys are compromised, the validator can accept an amendment removing that protection without the signatories’ consent. Protected amendments cannot proceed if too few keys remain to meet the threshold. A recovery process needs its own valid authority.</p>
