@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-28T20:40:19Z</updated>
+  <updated>2026-12-28T20:44:22Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -3437,10 +3437,10 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
     <title type="text">The Asset Virtual Machine</title>
     <link href="https://raeez.com/smart-asset-vm.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/smart-asset-vm.html</id>
-    <updated>2026-12-28T19:58:39Z</updated>
+    <updated>2026-12-28T20:44:22Z</updated>
     <summary type="text">How asset programs connect issuance and transfer to required decisions, authorised writes, and a checkable execution record.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:f26023fe7ff3b1c5</dc:identifier>
+    <dc:identifier>urn:sha256:cb0b385ee62b3b5f</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>How an asset carries its rules and the record of each decision</em></p>
   
@@ -3543,7 +3543,7 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 <p>Every run needs a receipt, even one that is refused, suspended, out of gas or broken off by an error. A successful run records the checks and requested changes. A failed run records where it stopped and why. The receipt binds the digest of the program, the caller, the action and its context, the time of evaluation and a sequence number. It keeps each compliance question, any answer and its authenticated source, the digest of the evidence, the changes that were proposed, every committed change before and after, the log, the resources used and what came of it all.</p>
 <p>Each new receipt includes its predecessor’s digest, and the digest of the newest is the head of the chain. A hash chain alone proves only self-consistency. The operator could produce a different chain from scratch, correctly linked, and nothing internal to the two chains would distinguish them. Two commitments make the chain evidence. The operator signs each receipt, so an examiner can attribute it to the operator. And the head is kept outside the operator’s control, by a counterparty, a registry or a public log. Once it is there, a rewrite of the history beneath it would have to reproduce the committed digest to escape detection. An examiner who holds that head hashes each receipt in the agreed encoding, checks each signature and each link back to the first receipt, and compares the last digest with that head. This assumes that finding two different inputs with the same digest and forging the operator’s signature are both infeasible. The examiner needs the operator’s authenticated public key, and the operator alone must control the private signing key.</p>
 <p>A commitment protects nothing that is issued after it. If every receipt enters the same append-only chain on issue, the next commitment to its head covers them all, and the time between two commitments limits how long a receipt waits for that protection.</p>
-<p>What has then been proved? That the operator signed a record claiming these runs, in this order, under these programs. If each step is deterministic, we can test the record against the program by doing the computation again with the same evidence and trust settings. In <a href="https://research.momentum.inc/papers/op.html">Op’s replay construction</a> a verifier recomputes the results and compares the receipts, which takes the exact program, the initial state, the inputs, the governing rules, the authority records and the committed order of admitted evidence. A payment is not made again: the replay uses the provider’s recorded reply. A receipt also identifies the sanctions list or the filing that was used. Its provenance and legal status determine whether the institution could rely on it.</p>
+<p>This proves that the operator signed a record claiming these runs, in this order, under these programs. If each step is deterministic, we can test the record against the program by doing the computation again with the same evidence and trust settings. In <a href="https://research.momentum.inc/papers/op.html">Op’s replay construction</a> a verifier recomputes the results and compares the receipts, which takes the exact program, the initial state, the inputs, the governing rules, the authority records and the committed order of admitted evidence. A payment is not made again: the replay uses the provider’s recorded reply. A receipt also identifies the sanctions list or the filing that was used. Its provenance and legal status determine whether the institution could rely on it.</p>
 <p>And a log proves only what was logged. An event on a route that nobody monitors leaves the chain intact. Completeness requires someone able to insist on an entry, and a counterparty can. Before it completes a transaction it can require a committed head that covers its transfer. It checks the signature on the receipt of the transfer and every link after it, and if the last digest matches the head that it holds independently, the chain includes that receipt. On the institution’s side every route to a change of ownership must commit the change and its receipt together. A system that records them separately could fail between the two.</p>
 </section>
 <section id="waiting-for-approval" class="level2">
