@@ -26,7 +26,7 @@
         "url": "https://raeez.com"
     },
     "description": "Structured records make earlier cases available to the next decision-maker and give rule changes an inspectable evidence base.",
-    "dateModified": "2026-12-28"
+    "dateModified": "2026-12-29"
 }
     </script>
 
@@ -566,24 +566,24 @@
             <div class="article-body">
 <p>An experienced compliance officer remembers where an application is likely to fail, which evidence resolves a recurring question, and when a familiar pattern has changed. An institution should retain enough of that experience for the next officer to use it.</p>
 <p>Passing on that experience requires structured records of what happened, under which rules, with what evidence and with what result. A searchable history can direct attention to difficult cases and show what evidence supports a proposed rule change. Its value lies in the decisions it helps people make over time.</p>
-<section id="experience-needs-a-record" class="level2">
-<h2>Experience needs a record</h2>
+<section id="the-observation-corpus" class="level2">
+<h2>The Observation Corpus</h2>
 <p>The <a href="https://research.momentum.inc/papers/observation-corpus.html">Observation Corpus</a> describes a design for retaining evidence from institutional operations. Company formations, payments, governance decisions, licensing events and disputes each contribute observations that an officer can retrieve and compare when investigating a case.</p>
 <p>When one kind of application keeps failing the same compliance check, what should a new officer look for? Before the next application reaches that point, the officer can search comparable cases to see which documents were missing, which rule applied, and how the issue was resolved. The governing rule still applies to the facts of the new case.</p>
 <p>The record must distinguish an attempt from a committed operation. Even a refusal can be committed when the database makes a permanent record of the decision. A rollback undoes the changes made during an attempt, so the attempt needs a separate record. In the proposed design, a transaction commits the state change, the event, and the observation together or commits none of them. The guarantee covers writes through the application software’s single route to the database. Direct writes that bypass the application need their own controls and reconciliation.</p>
 <p>The institution keeps the event history while a learning relay delivers observations from a temporary queue. The relay’s retention policy lets it discard only entries marked as consumed. Losing a temporary learning queue and losing institutional evidence are different failures: even if the whole queue is lost, the institution still has the permanent record of events.</p>
 <p>The date of an event alone cannot tell us what the officer knew. After a correction, we may assess an earlier act differently without changing the original decision record. <a href="https://research.momentum.inc/papers/lex.html#revocation-and-temporal-tagging">Lex, §4.9</a> distinguishes the evidence and rules used then, a legal assessment based on a chosen body of evidence, and permission to act now. Learning from cases requires preserving those distinctions. Otherwise a later fact can make an earlier decision appear unreasonable on evidence its maker never possessed.</p>
 </section>
-<section id="more-observations-have-different-kinds-of-value" class="level2">
-<h2>More observations have different kinds of value</h2>
+<section id="the-value-of-observations" class="level2">
+<h2>The value of observations</h2>
 <p>Within a stable regime, repeated observations should eventually add less information. Early cases reveal common failure modes, while later cases refine estimates of their frequency and expose less common outcomes. This is the diminishing-return hypothesis behind “compounding intelligence.” The suggested logarithmic curve for observation volume and the square-root curve for jurisdictional diversity are illustrative models, with no fitted parameters or established empirical growth law (<a href="https://research.momentum.inc/papers/compounding-intelligence.html#the-shape-of-the-value-curve"><em>Compounding Intelligence</em>, research edition, §1</a>).</p>
 <p>A hundred thousand observations from one jurisdiction may describe its routine operations well. Ten thousand observations across ten jurisdictions may reveal a wider range of patterns while providing less precision about each jurisdiction. The figures illustrate the difference between depth and breadth but establish neither a minimum sample size nor a measured advantage.</p>
 <p>Ten jurisdictions need not supply ten independent bodies of evidence. Jurisdictions share institutions, legal traditions and operating practices, so comparisons must allow for that overlap.</p>
 <p>When a statute is amended or supervisory practice changes, recent observations can be particularly informative. More cases under the old regime cannot substitute for observing the new one. That is one reason to keep dates and track how rules and case classifications change.</p>
 <p>Misfiled documents, missed deadlines, and case-specific judgement also limit prediction. More evidence can improve an estimate while leaving uncertainty about the next case. The practical question is whether the record helps an officer find relevant evidence or identify a change soon enough to act.</p>
 </section>
-<section id="a-recurring-pattern-directs-attention" class="level2">
-<h2>A recurring pattern directs attention</h2>
+<section id="recurring-patterns" class="level2">
+<h2>Recurring patterns</h2>
 <p>A reusable pattern needs a defined population: an operation type, a jurisdiction, and an entity class. <a href="https://research.momentum.inc/papers/compounding-intelligence.html#the-precedent-construction-pipeline">Section 4 of the research edition</a> considers compliance checks with very high or very low pass rates in that population. The local record must contain enough observations, and the pass rate must hold steady across parts of the observation period. Patterns confined to one month may reflect a temporary event and prove unreliable.</p>
 <p>Once enough local observations show that a very high or very low pass rate holds steady, the system certifies the pattern locally as a “precedent”. Another institution’s evidence can support the pattern if the cases and rules are comparable. Institutions choose whether to share summaries through a federation. Only these summaries can raise a precedent’s confidence grade. Each partner deployment (one instance of the system) counts once towards the grade if its summary shows the same stable pattern for that check and population. Reports should say how many institutions took part, but their independence and the quality of their records need separate checks.</p>
 <p>Classification changes can create a false appearance of change. Splitting a category of operations in two can change the reported pass rates even when conduct stays the same. The record must retain that reclassification, and comparisons must use consistent categories.</p>
@@ -591,24 +591,24 @@
 <p>Anomaly detection asks when an established pattern changes. A sustained rise in the failure rate warrants investigation. By giving recent observations more weight, an exponentially weighted moving average can reveal the rise while retaining some earlier history. When evaluations suddenly take longer, the cause may be a failing service, a new requirement or a delay in approvals. Checks in two areas of compliance may start failing together because of a single change.</p>
 <p>Given enough comparable observations, a pass rate falling from 95% to 40% over two weeks would merit attention without identifying the cause. The alert threshold balances speed of detection against the risk of false alarms. Repeated alerts about harmless changes can divert attention from consequential ones.</p>
 </section>
-<section id="learning-can-propose-a-rule-change" class="level2">
-<h2>Learning can propose a rule change</h2>
+<section id="proposed-rule-changes" class="level2">
+<h2>Proposed rule changes</h2>
 <p>Operations produce evidence. That evidence supports a proposal to change a rule. The institution with amendment authority decides whether to adopt it, and later observations help assess its consequences.</p>
 <p>The proposed design keeps encoded rules separate from the function that applies them. Given the same rules, recorded attestations (statements vouching for facts) and configuration for the jurisdiction, the function always returns the same result. Learning can propose an amendment without silently changing the function that evaluates a case. The record of each adopted amendment identifies the altered rule. With the original function and all its inputs, the institution can reproduce the earlier evaluation.</p>
 <p>A bad rule change still affects people. Reversing it requires detection of the problem, a proposal, review and adoption through the applicable amendment process. Entities evaluated in the meantime bear the consequences. The decision record identifies the rule that produced the result, but a correction still requires an authorised act.</p>
 <p>Before adoption, the institution can replay cases under the original and proposed rules. Both evaluations must use the original function, configuration and attestations, with the facts as recorded at each decision. The replay counts differences in checks passed or failed, actions blocked or allowed, and recorded eligibility. With different facts from a fresh query, the replay no longer isolates the rule change. The file alone cannot settle a case that turns on an unrecorded fact.</p>
 <p>Because replay holds behaviour fixed, it cannot show how parties would adapt to the new rule. A mechanical forecast and evidence of a policy’s causal effect answer different questions.</p>
 </section>
-<section id="learn-across-borders-with-the-evidence-attached" class="level2">
-<h2>Learn across borders with the evidence attached</h2>
+<section id="learning-across-borders" class="level2">
+<h2>Learning across borders</h2>
 <p>An institution can compare its experience with another while retaining control of its records and decisions. The design keeps raw observations local and permits voluntary sharing of summaries under a release policy. A summary identifies its population, period, rule context, and supporting evidence.</p>
 <p>Differences in the results reported by comparable institutions can warrant investigation.</p>
 <p>Peer comparison has a particular weakness. Institutions choose whether to participate, which can bias the median of the results they report. There may be too few participants to estimate how widely results vary. Agreement can also hide a common failure. If an error shifts all failure rates by the same amount, for example, the median shifts with them and each rate stays the same distance from it.</p>
 <p>A precedent’s confidence grade reflects support across deployments, while a finding’s evidence grade tells an institution which actions the evidence warrants. With only a summary, the institution may miss an inflated evidence grade. The recipient can weigh a summary according to confidence, recency and legal tradition, but must judge how much each should count.</p>
 <p>By itself, a difference between institutions cannot establish whether a rule caused it. The research edition requires stronger evidence for an amendment proposal than for an internal investigation. Sometimes an institution can compare results before and after a change beyond its control. In such a quasi-experimental comparison, a gap between institutions that persists through the change can support an amendment proposal. A claim about the amendment’s expected effect requires a deliberate test with measured outcomes and a design that isolates the effect of the rule. Any such claim must retain the study’s population, assumptions, and uncertainty. Foreign experience can inform the receiving institution while the power to amend its rules remains local.</p>
 </section>
-<section id="audit-what-receives-attention" class="level2">
-<h2>Audit what receives attention</h2>
+<section id="audit-of-the-ranking" class="level2">
+<h2>Audit of the ranking</h2>
 <p>A system can influence governed entities before any rule changes. It ranks a stream of signals to guide investigators towards particular cases. An operator who understands the ranking may bury a chosen item by making others appear more urgent, even if every signal is accurate.</p>
 <p>Checking each signal for accuracy misses this attack. The full stream, including low-ranked items, must remain available for independent queries. The ranking also needs tests against an informed adversary trying to move a chosen item below the point of review.</p>
 <p>The audit must distinguish the fraction of operations flagged, the fraction <em>w</em> of flags that were wrong, and the fraction <em>m</em> of actual violations missed. Equal flag rates can coexist with different error rates for small firms, new entities, or institutions operating under different legal traditions.</p>
@@ -623,8 +623,8 @@
 <p>Changes to the scorer need scrutiny of their own. When detection or ranking changes, different cases may draw attention and different evidence may reach the authority that amends the rule. The change needs a separate reviewer and a review record identifying who is accountable. Institutions relying on the system’s summaries must be told what changed. Engineering approval alone does not answer who accepts the consequences of that change.</p>
 <p><a href="https://research.momentum.inc/papers/compounding-intelligence.html#auditing-the-layer-that-does-the-scoring">The research edition</a> requires evidence about output errors, changes to the scoring process behind detection and ranking, and manipulation of the ranking. It reports neither measured error rates nor results of tests against such manipulation.</p>
 </section>
-<section id="preserve-the-record-that-learning-depends-on" class="level2">
-<h2>Preserve the record that learning depends on</h2>
+<section id="retention" class="level2">
+<h2>Retention</h2>
 <p>The reporting institution should be able to trace a failure rate to the cases, the number of observations, the rule context and the period covered. Using that record, the institution can build statistical models that explain what evidence supports each recommendation.</p>
 <p>In this design, institutions keep raw records local and exchange statistical summaries without training a model together. They avoid the risk of disclosure through a shared model trained by pooling records or the gradients used to adjust it. Shared aggregates still disclose information, and repeated releases can permit reconstruction.</p>
 <p>The <a href="https://research.momentum.inc/papers/observation-corpus.html#sovereignty-and-sharing">Observation Corpus’s release design</a> sets a minimum population for sharing, restricts reporting on small groups and limits each entity’s contribution within a group. The system groups rates into bands. It calibrates random noise to the exact rate’s sensitivity (the largest change one contribution can cause) but adds the noise to the midpoint of that rate’s band. With equal bands, a small change across a boundary moves the midpoint by a full band width. The design reports the band containing the noisy midpoint, along with counts and durations grouped into bands without noise.</p>
