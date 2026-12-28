@@ -11,7 +11,7 @@
   <link href="https://raeez.com/" rel="alternate" type="text/html"/>
   <link href="https://raeez.com/writing.html" rel="alternate" type="text/html" title="All Writing"/>
   <id>https://raeez.com/</id>
-  <updated>2026-12-28T09:22:52Z</updated>
+  <updated>2026-12-28T09:34:56Z</updated>
   
   <!-- Author Information -->
   <author>
@@ -3530,15 +3530,15 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
     <title type="text">Hybrid Post-Quantum Signatures</title>
     <link href="https://raeez.com/hybrid-post-quantum-signatures.html" rel="alternate" type="text/html"/>
     <id>https://raeez.com/hybrid-post-quantum-signatures.html</id>
-    <updated>2026-12-28T08:29:48Z</updated>
+    <updated>2026-12-28T09:34:56Z</updated>
     <summary type="text">A design for signing long-lived records under different cryptographic assumptions and renewing their protection over time.</summary>
     <category term="essay"/>
-    <dc:identifier>urn:sha256:43d92d0ac44a27b2</dc:identifier>
+    <dc:identifier>urn:sha256:14f4a6f332fa142f</dc:identifier>
     <content type="html"><![CDATA[<div class="feed-content">
   <p><em>Keeping institutional records verifiable as cryptographic schemes age</em></p>
   
 <p>A board resolution signed today may be needed thirty years from now to establish who authorised an act. The same applies to a securities filing, a regulatory attestation, or a record of ownership. Their useful lives can exceed the lives of the cryptographic schemes that authenticate them.</p>
-<p>I favour signing long-lived institutional records with several schemes built on different assumptions, then renewing their protection before those assumptions fail. One surviving scheme can give an archive’s custodian time to renew the evidence.</p>
+<p>An archive therefore needs a way to preserve evidence as those schemes age. I favour signing long-lived institutional records with several schemes built on different assumptions, then renewing their protection before those assumptions fail. One surviving scheme can give an archive’s custodian time to renew the evidence.</p>
 <section id="a-signature-has-to-survive-its-retention-period" class="level2">
 <h2>The evidence has to survive the retention period</h2>
 <p>Consider a sanctions attestation signed with Ed25519 in 2026. Anyone with the issuer’s public key can check the signature, which binds the statement to the matching private signing key. Suppose an attacker gains the ability to forge signatures under that key in 2040. The attacker can then produce a different statement with a signature that also verifies. Signature verification alone can no longer distinguish the authentic record from the forgery.</p>
@@ -3599,14 +3599,14 @@ a\Rightarrow b=\bigvee\{x:a\wedge x\le b\}.
 </table>
 <p>These are raw component fields. Many records can share the same public keys, but the archive stores a composite signature with each record. The table excludes the extra bytes for the suite tag and for encoding the envelope that holds the three signatures. <a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032</a>, <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf">FIPS 204</a>, and FIPS 205 specify the component lengths.</p>
 <p>At a given security category, the SLH-DSA parameter sets marked ‘s’ favour smaller signatures and those marked ‘f’ favour faster signing. The faster SHA2-128f option uses 17,088 signature bytes. Actual signing and verification times depend on the implementation and hardware, so the archive must measure its own workload.</p>
-<p>Alongside substantial legal documents, eleven kilobytes per record for the suite in the table may be acceptable. Signing every network packet calls for a different budget. The choice depends on how often events occur, how much data the archive keeps, the delay it can tolerate and the cost of renewal.</p>
+<p>For records retained beside substantial legal documents, the eleven kilobytes of the suite in the table can be an acceptable cost. Signing every network packet calls for a different budget. The choice depends on how often events occur, how much data the archive keeps, the delay it can tolerate and the cost of renewal.</p>
 <p>Running costs matter equally. The signer generates, safeguards, rotates and retires three key pairs, while the verifier maintains three implementations with the exact parameters each older record specifies. The diversity of the three schemes offers no protection if the entire signing environment is compromised. A side channel can reveal information through the way a device operates. Guarding against such leaks and keeping encrypted records confidential are separate requirements.</p>
 </section>
 <section id="renew-the-evidence-while-it-is-still-trustworthy" class="level2">
 <h2>Renew the evidence while it is still trustworthy</h2>
 <p>The custodian can preserve the original record and signature without another evaluation by the issuer. While the evidence remains trustworthy, the custodian re-anchors it by appending a fresh witness under a successor scheme. The witness attests to the retained evidence. A trusted timestamp, for example, shows that the signed record it covers existed by the stated time.</p>
 <p>Suppose the custodian obtains a trusted timestamp in 2026 covering both the sanctions attestation and its Ed25519 signature. Alongside the signed record, the archive stores the timestamp and the evidence linking the key to the issuer. It also keeps the certificates and revocation information a successor needs to validate the signature and the timestamp. The custodian renews the timestamp before its certificate becomes invalid or its algorithms weaken.</p>
-<p>The next custodian checks the renewal history against archival policy. Each timestamp must have been valid when its successor was issued, and the last must still be valid. The custodian can then distinguish the signed attestation that already existed in 2026 from a forgery first produced in 2040. A renewal made after the relevant protection has failed cannot by itself establish which earlier records were authentic.</p>
+<p>The next custodian checks the renewal history against archival policy. Each timestamp must have been valid when its successor was issued, and the last must still be valid. The custodian can then distinguish the signed attestation that already existed in 2026 from a forgery first produced in 2040. A renewal made after the relevant protection has failed cannot by itself establish which earlier records were authentic. Timing is part of the security condition.</p>
 <p><a href="https://www.rfc-editor.org/rfc/rfc4998.html#section-5">RFC 4998</a> distinguishes renewal of timestamps from renewal of the underlying hash protection. While the archival hash algorithm remains sound, the custodian can obtain a new timestamp on the hash of the previous timestamp token. The timestamps form a chain whose hash trees all use that algorithm. Signing a record’s old digest again would still rely on the old algorithm. Before it weakens, the custodian uses a successor algorithm to hash each object and, separately, the encoded sequence of its earlier timestamp chains. A timestamp covering the new hashes starts a new chain.</p>
 <p>An archive protected by one scheme must respond to a credible break before an uncertain deadline. In a hybrid that requires every component to verify, one scheme can protect the records if another fails cryptographically. That surviving protection gives the custodian time to renew the evidence, provided the remaining assumptions and verification machinery hold.</p>
 <p>The original hybrid signature does not depend on a renewal chain for its resistance to forgery. As schemes are retired, the archive must safeguard the chain and evidence of when each renewal took place. The archive still needs intact records, securely bound keys, functioning verifiers, and timely renewal.</p>
