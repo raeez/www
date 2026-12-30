@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src data:; img-src data: https://*.google-analytics.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'">
+    <!-- Google Analytics, on the website alone -->
+    <script>
+        if (/(^|\.)raeez\.com$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){dataLayer.push(arguments);};
+            var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-JP8T5J8M28'; document.head.appendChild(ga);
+            gtag('js', new Date());
+            gtag('config', 'G-JP8T5J8M28');
+        }
+    </script>
+
 
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
